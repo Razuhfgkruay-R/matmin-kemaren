@@ -1,0 +1,2692 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Latihan Soal Matematika Tingkat Lanjut XII - PG</title>
+  <style>
+    :root {
+      --bg-base: #e0e5ec;
+      --bg-surface: #e0e5ec;
+      --text-primary: #2d3748;
+      --text-secondary: #5a677d;
+      --accent: #3b6ef6;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --heart: #e11d48;
+      --shadow-light: #ffffff;
+      --shadow-dark: #a3b1c6;
+      --neu-out: 8px 8px 16px var(--shadow-dark), -8px -8px 16px var(--shadow-light);
+      --neu-out-sm: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
+      --neu-in: inset 5px 5px 10px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light);
+      --neu-in-sm: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    img {
+      -webkit-user-drag: none;
+      user-drag: none;
+      pointer-events: none;
+    }
+
+    @media print {
+      body {
+        display: none !important;
+      }
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 20px 16px 48px;
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* =========================================================
+       TIPOGRAFI MATEMATIKA CETAK (EQUATION STYLING)
+       ========================================================= */
+    .math, .math * {
+      font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', Georgia, serif;
+    }
+
+    .math {
+      font-size: 1.06em;
+      letter-spacing: 0.01em;
+    }
+
+    .math var {
+      font-style: italic;
+    }
+
+    /* Pecahan bertingkat */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-size: 0.9em;
+      line-height: 1.15;
+    }
+
+    .frac-top {
+      border-bottom: 1.4px solid currentColor;
+      padding: 0 4px 2px;
+      text-align: center;
+    }
+
+    .frac-bot {
+      padding: 2px 4px 0;
+      text-align: center;
+    }
+
+    /* Operator Limit Bertingkat (x -> a persis di bawah lim) */
+    .lim-op {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px 0 2px;
+      line-height: 1;
+    }
+
+    .lim-word {
+      font-style: normal;
+      font-weight: 500;
+      font-size: 1em;
+    }
+
+    .lim-sub {
+      font-size: 0.72em;
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    /* Tanda Akar dengan Garis Atap (Vinculum) */
+    .rad {
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: middle;
+      margin: 0 2px;
+    }
+
+    .rad-idx {
+      font-size: 0.68em;
+      align-self: flex-start;
+      margin-right: -3px;
+      margin-top: 1px;
+      line-height: 1;
+    }
+
+    .rad-sign {
+      display: inline-flex;
+      align-items: center;
+      font-size: 1.08em;
+      line-height: 1;
+      padding-right: 1px;
+    }
+
+    .rad-body {
+      border-top: 1.35px solid currentColor;
+      padding: 1px 3px 0 2px;
+      display: inline-block;
+      line-height: 1.25;
+    }
+
+    sup, sub {
+      font-size: 0.72em;
+      line-height: 0;
+    }
+
+    /* Tabel Pernyataan Benar / Salah */
+    .bs-table-wrap {
+      margin: 14px 0;
+      border-radius: 14px;
+      box-shadow: var(--neu-in-sm);
+      padding: 10px 12px;
+      overflow-x: auto;
+    }
+
+    .bs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.91rem;
+    }
+
+    .bs-table th {
+      text-align: left;
+      padding: 8px 10px;
+      color: var(--accent);
+      font-weight: 700;
+      border-bottom: 1.5px solid rgba(163, 177, 198, 0.55);
+    }
+
+    .bs-table th:first-child,
+    .bs-table td:first-child {
+      width: 44px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .bs-table td {
+      padding: 9px 10px;
+      font-weight: 500;
+      border-bottom: 1px solid rgba(163, 177, 198, 0.3);
+      vertical-align: middle;
+    }
+
+    .bs-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Daftar Pernyataan Romawi / Kuantitas P, Q */
+    .statement-list {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      box-shadow: var(--neu-in-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .statement-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .statement-roman {
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 32px;
+      flex-shrink: 0;
+    }
+
+    /* Header */
+    .header {
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out);
+      border-radius: var(--radius-lg);
+      padding: 18px 24px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+
+    .brand-text p {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Neumorphic Buttons */
+    .neu-btn {
+      border: none;
+      outline: none;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: var(--neu-out-sm);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+    }
+
+    .neu-btn:hover {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .neu-btn:active,
+    .neu-btn.active {
+      box-shadow: var(--neu-in-sm);
+      transform: translateY(0);
+      color: var(--accent);
+    }
+
+    .neu-btn.primary {
+      color: var(--accent);
+    }
+
+    .neu-btn.success {
+      color: var(--success);
+    }
+
+    .neu-btn.danger {
+      color: var(--danger);
+    }
+
+    .neu-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Mobile Quick Bar */
+    .mobile-toolbar {
+      display: none;
+    }
+
+    /* Layout Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Question Card */
+    .card {
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+    }
+
+    .question-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(163, 177, 198, 0.35);
+    }
+
+    .badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in-sm);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .topic-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      box-shadow: var(--neu-out-sm);
+    }
+
+    /* Question Image Frame */
+    .question-image-box {
+      display: none;
+      margin-bottom: 18px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in);
+      text-align: center;
+    }
+
+    .question-image-box.visible {
+      display: block;
+    }
+
+    .question-image-box img {
+      max-width: 100%;
+      max-height: 290px;
+      border-radius: 10px;
+      margin: 0 auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .img-missing-hint {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 18px 12px;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .question-text {
+      font-size: 1.04rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 22px;
+      line-height: 1.85;
+    }
+
+    /* Options List */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin-bottom: 24px;
+    }
+
+    .option-item {
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out-sm);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      border: 2px solid transparent;
+      text-align: left;
+      width: 100%;
+    }
+
+    .option-item:hover:not(.locked) {
+      transform: translateX(3px);
+      color: var(--accent);
+    }
+
+    .option-item.selected {
+      box-shadow: var(--neu-in);
+      border-color: rgba(59, 110, 246, 0.45);
+      color: var(--accent);
+    }
+
+    .option-item.correct {
+      box-shadow: var(--neu-in);
+      border-color: rgba(22, 163, 74, 0.55);
+      color: var(--success);
+    }
+
+    .option-item.wrong {
+      box-shadow: var(--neu-in);
+      border-color: rgba(220, 38, 38, 0.55);
+      color: var(--danger);
+    }
+
+    .option-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+
+    .option-item.selected .option-letter,
+    .option-item.correct .option-letter,
+    .option-item.wrong .option-letter {
+      box-shadow: var(--neu-in-sm);
+    }
+
+    .option-label {
+      font-size: 0.96rem;
+      font-weight: 500;
+      flex: 1;
+      line-height: 1.65;
+      word-break: break-word;
+    }
+
+    .option-status-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Ready-to-Submit Banner */
+    .finish-prompt {
+      display: none;
+      margin-bottom: 20px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out-sm);
+      border: 1.5px solid rgba(22, 163, 74, 0.4);
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .finish-prompt.visible {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .finish-prompt-text {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Explanation Box */
+    .explanation-box {
+      display: none;
+      margin-top: 8px;
+      margin-bottom: 22px;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in);
+    }
+
+    .explanation-box.visible {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .explanation-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .formula-pill {
+      display: inline-block;
+      padding: 7px 13px;
+      margin-bottom: 12px;
+      border-radius: 9px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.65;
+    }
+
+    .explanation-steps {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.85;
+    }
+
+    /* Card Footer Nav */
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(163, 177, 198, 0.35);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .stats-box {
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .stats-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stats-title-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .drawer-close-mobile {
+      display: none;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in-sm);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #3b6ef6, #60a5fa);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .stats-summary {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .nav-num {
+      height: 36px;
+      border: none;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out-sm);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-num:hover {
+      color: var(--accent);
+    }
+
+    .nav-num.current {
+      box-shadow: var(--neu-in-sm);
+      color: var(--accent);
+      border: 1.5px solid rgba(59, 110, 246, 0.5);
+    }
+
+    .nav-num.answered {
+      color: var(--accent);
+      background: #dce4f2;
+    }
+
+    .nav-num.graded-correct {
+      color: var(--success);
+      box-shadow: var(--neu-in-sm);
+    }
+
+    .nav-num.graded-wrong {
+      color: var(--danger);
+      box-shadow: var(--neu-in-sm);
+    }
+
+    /* Dedicated Result Screen (Lihat Nilai) */
+    .result-screen {
+      display: none;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .result-screen.visible {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .score-circle {
+      width: 132px;
+      height: 132px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-value {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .score-sub {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .grade-predicate {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      box-shadow: var(--neu-out-sm);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .result-stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 18px 0 24px;
+    }
+
+    .stat-chip {
+      padding: 10px 18px;
+      border-radius: 14px;
+      box-shadow: var(--neu-out-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .result-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Welcome & Donation Popup Modal */
+    .popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(224, 229, 236, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 9999;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .popup-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .popup-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--bg-surface);
+      box-shadow: 12px 12px 24px var(--shadow-dark), -12px -12px 24px var(--shadow-light);
+      border-radius: 26px;
+      padding: 26px 22px;
+      text-align: center;
+      position: relative;
+      transform: scale(0.95);
+      transition: transform 0.25s ease;
+    }
+
+    .popup-overlay.open .popup-card {
+      transform: scale(1);
+    }
+
+    .popup-close-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      border: none;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out-sm);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .popup-close-btn:hover {
+      color: var(--danger);
+    }
+
+    .popup-close-btn:active {
+      box-shadow: var(--neu-in-sm);
+    }
+
+    .popup-badge-love {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in-sm);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      margin-top: 10px;
+    }
+
+    .popup-badge-love svg {
+      color: var(--heart);
+      flex-shrink: 0;
+    }
+
+    .popup-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .popup-subtitle {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .qr-frame {
+      width: 210px;
+      height: 210px;
+      margin: 0 auto 18px;
+      padding: 12px;
+      border-radius: 20px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .qr-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .qr-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 10px;
+    }
+
+    .popup-action-btn {
+      width: 100%;
+      justify-content: center;
+      padding: 12px 18px;
+      font-size: 0.92rem;
+      color: var(--accent);
+      border-radius: 14px;
+    }
+
+    /* Security Guard Overlay (Anti-Inspect) */
+    .security-shield {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: var(--bg-base);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .security-shield.active {
+      display: flex;
+    }
+
+    .security-box {
+      max-width: 380px;
+      padding: 28px 24px;
+      border-radius: 24px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================
+       MOBILE RESPONSIVE & THUMB-FRIENDLY ERGONOMICS (< 900px)
+       ========================================================= */
+    @media (max-width: 900px) {
+      body {
+        padding: 14px 12px 96px;
+      }
+
+      .header {
+        padding: 14px 16px;
+        border-radius: 18px;
+        margin-bottom: 14px;
+      }
+
+      .brand-icon {
+        width: 40px;
+        height: 40px;
+      }
+
+      .brand-text h1 {
+        font-size: 1.02rem;
+      }
+
+      .brand-text p {
+        font-size: 0.75rem;
+      }
+
+      .header-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+
+      .header-actions .neu-btn {
+        padding: 9px 8px;
+        font-size: 0.76rem;
+        gap: 5px;
+      }
+
+      .mobile-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        background: var(--bg-surface);
+        box-shadow: var(--neu-out-sm);
+        border-radius: 16px;
+        padding: 10px 14px;
+        margin-bottom: 14px;
+      }
+
+      .mobile-progress-info {
+        flex: 1;
+      }
+
+      .mobile-progress-top {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--text-secondary);
+        margin-bottom: 5px;
+      }
+
+      .mobile-progress-bar {
+        height: 8px;
+        border-radius: 999px;
+        background: var(--bg-surface);
+        box-shadow: var(--neu-in-sm);
+        overflow: hidden;
+      }
+
+      .mobile-progress-bar-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #3b6ef6, #60a5fa);
+        border-radius: 999px;
+        transition: width 0.3s ease;
+      }
+
+      .main-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .card {
+        padding: 18px 16px;
+        border-radius: 18px;
+        box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
+      }
+
+      .question-text {
+        font-size: 0.98rem;
+        line-height: 1.75;
+        margin-bottom: 18px;
+      }
+
+      .statement-list {
+        font-size: 0.88rem;
+        padding: 12px 13px;
+      }
+
+      .options-list {
+        gap: 11px;
+        margin-bottom: 16px;
+      }
+
+      .option-item {
+        padding: 12px 13px;
+        gap: 11px;
+        border-radius: 13px;
+      }
+
+      .option-item:hover:not(.locked) {
+        transform: none;
+      }
+
+      .option-letter {
+        width: 30px;
+        height: 30px;
+        font-size: 0.82rem;
+        border-radius: 9px;
+      }
+
+      .option-label {
+        font-size: 0.91rem;
+      }
+
+      .card-footer {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 900;
+        background: rgba(224, 229, 236, 0.94);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+        border-top: 1px solid rgba(163, 177, 198, 0.45);
+        box-shadow: 0 -4px 16px rgba(163, 177, 198, 0.35);
+        display: grid;
+        grid-template-columns: 1fr 1.1fr 1.15fr;
+        gap: 8px;
+      }
+
+      .card-footer .neu-btn {
+        padding: 11px 8px;
+        font-size: 0.8rem;
+        border-radius: 12px;
+      }
+
+      .sidebar {
+        position: fixed;
+        inset: 0;
+        z-index: 9500;
+        background: rgba(224, 229, 236, 0.85);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        padding: 16px;
+        justify-content: flex-end;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.22s ease, visibility 0.22s ease;
+      }
+
+      .sidebar.mobile-open {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .sidebar .stats-box:first-child {
+        display: none;
+      }
+
+      .sidebar .stats-box:last-child {
+        max-height: 75vh;
+        overflow-y: auto;
+        border-radius: 24px;
+        padding: 20px 16px;
+      }
+
+      .drawer-close-mobile {
+        display: inline-flex;
+        padding: 6px 10px;
+        font-size: 0.78rem;
+      }
+
+      .nav-grid {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 8px;
+      }
+
+      .nav-num {
+        height: 40px;
+        font-size: 0.84rem;
+      }
+    }
+  </style>
+</head>
+<body oncontextmenu="return false;" onselectstart="return false;" ondragstart="return false;">
+  <!-- Security Guard Overlay -->
+  <div class="security-shield" id="securityShield">
+    <div class="security-box">
+      <div class="brand-icon" style="margin: 0 auto 14px; color: var(--danger);">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+      </div>
+      <h2 style="font-size: 1.1rem; margin-bottom: 6px;">Akses Inspeksi Dibatasi</h2>
+      <p style="font-size: 0.85rem; color: var(--text-secondary);">
+        Halaman ini dilindungi oleh sistem keamanan Razuhfgkruay. Tutup panel inspeksi untuk melanjutkan latihan.
+      </p>
+    </div>
+  </div>
+
+  <!-- Pop-up Sambutan & QR Donasi -->
+  <div class="popup-overlay" id="welcomePopup" role="dialog" aria-modal="true" aria-labelledby="popupHeading">
+    <div class="popup-card">
+      <button type="button" class="popup-close-btn" id="btnClosePopup" aria-label="Tutup pop-up">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="popup-badge-love">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        </svg>
+        <span>Dibuat dengan cinta oleh Razuhfgkruay</span>
+      </div>
+
+      <h2 class="popup-title" id="popupHeading">Dukung Razuhfgkruay</h2>
+      <p class="popup-subtitle">Pindai kode QR di bawah ini jika ingin memberikan sepiring Indomie.</p>
+
+      <div class="qr-frame">
+        <img
+          src="qr-qris.jpeg"
+          alt="QR Code Donasi Razuhfgkruay"
+          draggable="false"
+          onerror="this.style.display='none'; document.getElementById('qrFallbackBox').style.display='flex';"
+        />
+        <div class="qr-fallback" id="qrFallbackBox">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <path d="M14 14h3v3h-3z"></path>
+            <path d="M20 14v3h-3"></path>
+            <path d="M14 20h3"></path>
+            <path d="M20 20h.01"></path>
+          </svg>
+          <span>Letakkan file <strong>qr-qris.jpeg</strong> di folder yang sama</span>
+        </div>
+      </div>
+
+      <button type="button" class="neu-btn popup-action-btn" id="btnStartQuiz">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+        <span>Mulai Latihan Soal</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="container" id="appRoot">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 11a7 7 0 0 1 14 0c0 2.5-1 3.8-1 5.5 0 1.4-1.1 2.5-2.5 2.5-1.1 0-1.8-.7-2.5-.7s-1.4 1.7-3 1.7-2.3-1.3-3-1.3-1.4.8-2.3.8C3.5 19.5 3 18.4 3 17c0-1.8 2-3.2 2-6z"></path>
+            <path d="M8.5 10.5c.6.8 1.6.8 2.2 0"></path>
+            <path d="M13.3 10.5c.6.8 1.6.8 2.2 0"></path>
+            <path d="M9.5 15c1.3-.9 3.7-.9 5 0"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Latihan Matematika Lanjut XII</h1>
+          <p>40 Soal PSAS Matematika Lanjut</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="neu-btn" id="btnOpenDonate" title="Buka QR Donasi & Kredit">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <path d="M14 14h3v3h-3z"></path>
+            <path d="M20 14v6h-6"></path>
+          </svg>
+          <span>QR Donasi</span>
+        </button>
+
+        <button type="button" class="neu-btn" id="btnToggleStudy" title="Tampilkan atau sembunyikan kunci & pembahasan">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+          <span id="studyBtnLabel">Pembahasan</span>
+        </button>
+
+        <button type="button" class="neu-btn success" id="btnHeaderGrade">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span id="headerGradeLabel">Lihat Nilai</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Quick Toolbar -->
+    <div class="mobile-toolbar" id="mobileToolbar">
+      <div class="mobile-progress-info">
+        <div class="mobile-progress-top">
+          <span id="mobileAnsweredLabel">0 / 40 Terjawab</span>
+          <span id="mobilePercentLabel">0%</span>
+        </div>
+        <div class="mobile-progress-bar">
+          <div class="mobile-progress-bar-fill" id="mobileProgressFill"></div>
+        </div>
+      </div>
+      <button type="button" class="neu-btn primary" id="btnOpenNavDrawer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="14" y="14" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+        </svg>
+        <span>Nomor</span>
+      </button>
+    </div>
+
+    <!-- Dedicated Result Screen (Lihat Nilai) -->
+    <section class="result-screen" id="resultScreen">
+      <div class="score-circle">
+        <span class="score-value" id="scoreValue">0</span>
+        <span class="score-sub">Nilai Akhir</span>
+      </div>
+      <div class="grade-predicate" id="gradePredicate">Evaluasi Selesai</div>
+      <h2 style="font-size: 1.2rem; margin-bottom: 6px;">Rekap Hasil Latihan PSAS Matematika Lanjut</h2>
+      <p style="font-size: 0.88rem; color: var(--text-secondary); max-width: 480px; margin: 0 auto;">
+        Kamu telah menyelesaikan sesi latihan. Gunakan tombol di bawah untuk meninjau rumus, kunci jawaban, beserta pembahasan setiap soal, atau ulangi latihan dengan urutan soal dan pilihan acak baru.
+      </p>
+
+      <div class="result-stats-row">
+        <div class="stat-chip" style="color: var(--success);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span id="correctCount">0 Benar</span>
+        </div>
+        <div class="stat-chip" style="color: var(--danger);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <span id="wrongCount">0 Salah</span>
+        </div>
+        <div class="stat-chip" style="color: var(--warning);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          <span id="emptyCount">0 Kosong</span>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="neu-btn primary" id="btnReviewAnswers">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+          <span>Tinjau Jawaban &amp; Pembahasan</span>
+        </button>
+
+        <button type="button" class="neu-btn danger" id="btnResetFromResult">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          <span>Ulangi &amp; Acak Soal</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Quiz Content -->
+    <main class="main-grid" id="quizMainGrid">
+      <!-- Question Container -->
+      <section class="card">
+        <div class="question-meta">
+          <span class="badge" id="questionBadge">Soal 1 dari 40</span>
+          <span class="topic-tag" id="questionTopic">Turunan Fungsi Aljabar</span>
+        </div>
+
+        <!-- Kotak Gambar Soal (Otomatis muncul jika properti img diisi) -->
+        <div class="question-image-box" id="questionImageBox">
+          <img
+            id="questionImage"
+            src=""
+            alt="Gambar Grafik Soal Matematika"
+            draggable="false"
+            onerror="this.style.display='none'; document.getElementById('imgMissingHint').style.display='flex';"
+          />
+          <div class="img-missing-hint" id="imgMissingHint">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <span id="imgMissingFilename">Letakkan file gambar di folder yang sama</span>
+          </div>
+        </div>
+
+        <div class="question-text" id="questionText"></div>
+
+        <div class="options-list" id="optionsList"></div>
+
+        <!-- Banner otomatis muncul ketika semua soal terjawab / di soal terakhir -->
+        <div class="finish-prompt" id="finishPrompt">
+          <div class="finish-prompt-text" id="finishPromptText">
+            Semua soal telah dijawab. Siap melihat nilai akhir?
+          </div>
+          <button type="button" class="neu-btn success" id="btnPromptSeeScore">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>Lihat Nilai Sekarang</span>
+          </button>
+        </div>
+
+        <div class="explanation-box" id="explanationBox">
+          <div class="explanation-header">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <span>Rumus Kunci &amp; Pembahasan</span>
+          </div>
+          <div class="formula-pill" id="formulaText"></div>
+          <div class="explanation-steps" id="explanationSteps"></div>
+        </div>
+
+        <div class="card-footer">
+          <button type="button" class="neu-btn" id="btnPrev">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>Sebelumnya</span>
+          </button>
+
+          <button type="button" class="neu-btn primary" id="btnCheckSingle">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <span>Kunci &amp; Bahas</span>
+          </button>
+
+          <button type="button" class="neu-btn" id="btnNext">
+            <span id="btnNextLabel">Selanjutnya</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Sidebar Navigator (Drawer on Mobile) -->
+      <aside class="sidebar" id="sidebarDrawer">
+        <div class="stats-box">
+          <div class="stats-title">
+            <div class="stats-title-left">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+              <span>Progres Pengerjaan</span>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="stats-summary">
+            <span id="answeredLabel">0 / 40 Terjawab</span>
+            <span id="percentLabel">0%</span>
+          </div>
+        </div>
+
+        <div class="stats-box">
+          <div class="stats-title">
+            <div class="stats-title-left">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+              <span>Navigasi Nomor Soal</span>
+            </div>
+            <button type="button" class="neu-btn danger drawer-close-mobile" id="btnCloseNavDrawer">
+              <span>Tutup</span>
+            </button>
+          </div>
+          <div class="nav-grid" id="navGrid"></div>
+          <div style="margin-top: 16px; display: flex; gap: 10px;">
+            <button type="button" class="neu-btn success" id="btnDrawerSeeScore" style="flex: 1;">
+              <span>Lihat Nilai</span>
+            </button>
+            <button type="button" class="neu-btn danger" id="btnDrawerReset" style="flex: 1;">
+              <span>Acak Ulang</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================
+         ANTI-COPY, ANTI-INSPECT & ANTI-DOWNLOAD PROTECTION
+         ========================================================= */
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+
+      ["copy", "cut", "paste", "dragstart", "selectstart"].forEach(function (evt) {
+        document.addEventListener(evt, function (e) {
+          e.preventDefault();
+        });
+      });
+
+      document.addEventListener("keydown", function (e) {
+        const key = (e.key || "").toUpperCase();
+        const ctrlOrMeta = e.ctrlKey || e.metaKey;
+
+        if (
+          e.key === "F12" ||
+          (ctrlOrMeta && e.shiftKey && (key === "I" || key === "J" || key === "C" || key === "K")) ||
+          (ctrlOrMeta && (key === "U" || key === "S" || key === "P" || key === "C" || key === "A" || key === "X"))
+        ) {
+          e.preventDefault();
+          e.stopPropagation();
+          return false;
+        }
+      }, true);
+
+      const shieldEl = document.getElementById("securityShield");
+      function detectDevTools() {
+        const isDesktop = window.innerWidth > 900 && !("ontouchstart" in window);
+        if (!isDesktop) return;
+        const widthDiff = window.outerWidth - window.innerWidth > 170;
+        const heightDiff = window.outerHeight - window.innerHeight > 170;
+        if (widthDiff || heightDiff) {
+          shieldEl.classList.add("active");
+        } else {
+          shieldEl.classList.remove("active");
+        }
+      }
+      window.addEventListener("resize", detectDevTools);
+      setInterval(detectDevTools, 1200);
+
+      /* =========================================================
+         HELPER TIPOGRAFI MATEMATIKA CETAK
+         ========================================================= */
+      const encodeKey = (idx) => (idx + 7) * 3;
+      const decodeKey = (code) => Math.round(code / 3) - 7;
+
+      const m = (expr) => `<span class="math">${expr}</span>`;
+      const f = (top, bot) => `<span class="frac"><span class="frac-top">${top}</span><span class="frac-bot">${bot}</span></span>`;
+      const lim = (to) => `<span class="lim-op"><span class="lim-word">lim</span><span class="lim-sub"><var>x</var> &rarr; ${to}</span></span>`;
+      const limVar = (v, to) => `<span class="lim-op"><span class="lim-word">lim</span><span class="lim-sub"><var>${v}</var> &rarr; ${to}</span></span>`;
+      const sqrt = (expr) => `<span class="rad"><span class="rad-sign">&radic;</span><span class="rad-body">${expr}</span></span>`;
+      const nroot = (idx, expr) => `<span class="rad"><span class="rad-idx">${idx}</span><span class="rad-sign">&radic;</span><span class="rad-body">${expr}</span></span>`;
+
+      /* =========================================================
+         BANK 40 SOAL PSAS MATEMATIKA TL1 KELAS XII.6
+         ========================================================= */
+      const questionGroups = [
+        /* SOAL 1 */
+        [
+          {
+            topic: 'Turunan Fungsi Aljabar (Soal 1)',
+            q: `Turunan fungsi ${m(`<var>f</var>(<var>x</var>) = ${f('2', `3<var>x</var><sup>${f('2', '3')}</sup>`)} &minus; ${f('3', `<var>x</var><sup>${f('5', '2')}</sup>`)} + ${f('1', `4<var>x</var><sup>${f('3', '2')}</sup>`)}`)} adalah ${m(`<var>f</var>'(<var>x</var>) =`)} ....`,
+            options: [
+              m(`&minus;${f('4', `9<var>x</var><sup>${f('5', '3')}</sup>`)} + ${f('15', `2<var>x</var><sup>${f('7', '2')}</sup>`)} &minus; ${f('3', `8<var>x</var><sup>${f('5', '2')}</sup>`)}`),
+              m(`${f('2', `3<var>x</var><sup>&minus;${f('1', '3')}</sup>`)} &minus; ${f('2', `<var>x</var><sup>${f('3', '2')}</sup>`)} + ${f('1', `6<var>x</var><sup>${f('1', '2')}</sup>`)}`),
+              m(`${f('1', '2')} &minus; ${f('2', '5')} + ${f('1', '3')}`),
+              m(`${f('4', `9<var>x</var><sup>${f('5', '3')}</sup>`)} &minus; ${f('15', `2<var>x</var><sup>${f('7', '2')}</sup>`)} + ${f('3', `8<var>x</var><sup>${f('5', '2')}</sup>`)}`),
+              m(`&minus;${f('4', `9<var>x</var><sup>${f('1', '3')}</sup>`)} + ${f('15', `2<var>x</var><sup>${f('3', '2')}</sup>`)} &minus; ${f('3', `8<var>x</var><sup>${f('1', '2')}</sup>`)}`)
+            ],
+            k: encodeKey(0),
+            formula: m(`${f('1', '<var>x</var><sup><var>n</var></sup>')} = <var>x</var><sup>&minus;<var>n</var></sup> &nbsp;|&nbsp; (<var>ax</var><sup><var>n</var></sup>)' = <var>a</var> &middot; <var>n</var> &middot; <var>x</var><sup><var>n</var>&minus;1</sup>`),
+            steps: `Ubah ke pangkat negatif: ${m(`<var>f</var>(<var>x</var>) = ${f('2', '3')}<var>x</var><sup>&minus;2/3</sup> &minus; 3<var>x</var><sup>&minus;5/2</sup> + ${f('1', '4')}<var>x</var><sup>&minus;3/2</sup>`)}. Turunkan tiap suku sehingga didapat ${m(`<var>f</var>'(<var>x</var>) = &minus;${f('4', '9<var>x</var><sup>5/3</sup>')} + ${f('15', '2<var>x</var><sup>7/2</sup>')} &minus; ${f('3', '8<var>x</var><sup>5/2</sup>')}`)}.`
+          }
+        ],
+
+        /* SOAL 2 */
+        [
+          {
+            topic: 'Garis Singgung Trigonometri (Soal 2)',
+            q: `Salah satu persamaan garis singgung kurva ${m(`<var>y</var> = cos<sup>2</sup>(<var>x</var> + 10&deg;)`)} pada interval ${m(`0&deg; &lt; <var>x</var> &lt; 180&deg;`)} yang sejajar dengan ${m(`3<var>x</var> &minus; 6<var>y</var> &minus; 1 = 0`)} adalah .... (${m(`cos 165&deg; = &minus;0,965`)}, ${m(`cos 105&deg; = &minus;0,258`)})`,
+            options: [
+              m(`<var>x</var> &minus; 2<var>y</var> + 1,86 &minus; 155&deg; = 0`),
+              m(`<var>x</var> &minus; 2<var>y</var> + 0,14 + 105&deg; = 0`),
+              m(`2<var>x</var> &minus; <var>y</var> + 0,14 + 105&deg; = 0`),
+              m(`<var>x</var> + 2<var>y</var> &minus; 0,14 &minus; 155&deg; = 0`),
+              m(`2<var>x</var> + <var>y</var> + 1,86 + 105&deg; = 0`)
+            ],
+            k: encodeKey(0),
+            formula: m(`<var>y</var>' = &minus;sin(2<var>x</var> + 20&deg;) = <var>m</var> &nbsp;|&nbsp; <var>y</var> &minus; <var>y</var><sub>1</sub> = <var>m</var>(<var>x</var> &minus; <var>x</var><sub>1</sub>)`),
+            steps: `Gradien garis sejajar ${m(`<var>m</var> = ${f('3', '6')} = ${f('1', '2')}`)}. Dari ${m(`<var>y</var>' = &minus;sin(2<var>x</var> + 20&deg;) = ${f('1', '2')} &rArr; sin(2<var>x</var> + 20&deg;) = &minus;${f('1', '2')}`)}. Pada kuadran IV: ${m(`2<var>x</var> + 20&deg; = 330&deg; &rArr; <var>x</var> = 155&deg;`)}. Nilai ${m(`<var>y</var> = cos<sup>2</sup>(165&deg;) = (&minus;0,965)<sup>2</sup> &approx; 0,93`)}, sehingga ${m(`<var>y</var> &minus; 0,93 = ${f('1', '2')}(<var>x</var> &minus; 155&deg;) &rArr; <var>x</var> &minus; 2<var>y</var> + 1,86 &minus; 155&deg; = 0`)}.`
+          }
+        ],
+
+        /* SOAL 3 */
+        [
+          {
+            img: 'soal-mtk-3.png',
+            topic: 'Optimasi Luas Balok (Soal 3)',
+            q: `Perhatikan gambar berikut!<br/>Sebuah balok tanpa tutup dengan alas persegi berukuran ${m(`<var>x</var> &times; <var>x</var>`)} dan tinggi ${m(`<var>t</var>`)} tampak seperti gambar. Jika kotak itu mempunyai volume ${m(`108 cm<sup>3</sup>`)}, maka agar luas permukaan kotak minimum, nilai ${m(`<var>x</var>`)} dan ${m(`<var>t</var>`)} pada balok tersebut adalah ....`,
+            options: [
+              m(`<var>x</var> = 6 dan <var>t</var> = 3`),
+              m(`<var>x</var> = 3 dan <var>t</var> = 3`),
+              m(`<var>x</var> = 3 dan <var>t</var> = 6`),
+              m(`<var>x</var> = 6 dan <var>t</var> = 6`),
+              m(`<var>x</var> = 2 dan <var>t</var> = 3`)
+            ],
+            k: encodeKey(0),
+            formula: m(`<var>V</var> = <var>x</var><sup>2</sup><var>t</var> = 108 &nbsp;|&nbsp; <var>L</var>(<var>x</var>) = <var>x</var><sup>2</sup> + 4<var>xt</var> &nbsp;|&nbsp; <var>L</var>'(<var>x</var>) = 0`),
+            steps: `Substitusi ${m(`<var>t</var> = ${f('108', '<var>x</var><sup>2</sup>')}`)} ke luas permukaan: ${m(`<var>L</var>(<var>x</var>) = <var>x</var><sup>2</sup> + ${f('432', '<var>x</var>')}`)}. Syarat minimum ${m(`<var>L</var>'(<var>x</var>) = 2<var>x</var> &minus; ${f('432', '<var>x</var><sup>2</sup>')} = 0 &rArr; <var>x</var><sup>3</sup> = 216 &rArr; <var>x</var> = 6`)}, maka ${m(`<var>t</var> = ${f('108', '36')} = 3`)}.`
+          }
+        ],
+
+        /* SOAL 4 */
+        [
+          {
+            topic: 'Limit Aljabar L\'Hospital (Soal 4)',
+            q: `Jika ${m(`${lim('4')} ${f(`<var>ax</var><sup>2</sup> + <var>bx</var> &minus; ${sqrt('<var>x</var>')}`, '<var>x</var><sup>2</sup> &minus; 16')} = ${f('1', '2')}`)}, maka nilai dari ${m(`2<var>a</var> &minus; <var>b</var>`)} adalah ....`,
+            options: [
+              m(`41/8`),
+              m(`39/8`),
+              m(`43/8`),
+              m(`45/8`),
+              m(`37/8`)
+            ],
+            k: encodeKey(0),
+            formula: m(`Syarat 0/0: pembilang(4) = 0 &nbsp;&amp;&nbsp; L'Hospital: ${lim('4')} ${f("<var>f</var>'(<var>x</var>)", "<var>g</var>'(<var>x</var>)")}`),
+            steps: `Bentuk ${m(`0/0`)}: ${m(`16<var>a</var> + 4<var>b</var> &minus; 2 = 0 &rArr; 8<var>a</var> + 2<var>b</var> = 1`)}. Dengan L'Hospital: ${m(`${f(`8<var>a</var> + <var>b</var> &minus; ${f('1', '4')}`, '8')} = ${f('1', '2')} &rArr; 8<var>a</var> + <var>b</var> = ${f('17', '4')}`)}. Eliminasi memberi ${m(`<var>b</var> = &minus;${f('13', '4')}`)} dan ${m(`<var>a</var> = ${f('15', '16')}`)}, maka ${m(`2<var>a</var> &minus; <var>b</var> = ${f('15', '8')} + ${f('26', '8')} = ${f('41', '8')}`)}.`
+          }
+        ],
+
+        /* SOAL 5 */
+        [
+          {
+            topic: 'Limit Aljabar Pemfaktoran (Soal 5)',
+            q: `Hasil dari ${m(`${lim('2')} ${f('<var>x</var><sup>4</sup> &minus; 13<var>x</var><sup>2</sup> + 36', '(<var>x</var><sup>2</sup> &minus; 9)(<var>x</var> &minus; 2)')}`)} adalah ....`,
+            options: [
+              m(`4`),
+              m(`1`),
+              m(`2`),
+              m(`3`),
+              m(`5`)
+            ],
+            k: encodeKey(0),
+            formula: m(`<var>x</var><sup>4</sup> &minus; 13<var>x</var><sup>2</sup> + 36 = (<var>x</var><sup>2</sup> &minus; 9)(<var>x</var><sup>2</sup> &minus; 4)`),
+            steps: `Faktorkan pembilang: ${m(`${lim('2')} ${f('(<var>x</var><sup>2</sup> &minus; 9)(<var>x</var> &minus; 2)(<var>x</var> + 2)', '(<var>x</var><sup>2</sup> &minus; 9)(<var>x</var> &minus; 2)')} = ${lim('2')} (<var>x</var> + 2) = 2 + 2 = 4`)}.`
+          }
+        ],
+
+        /* SOAL 6 */
+        [
+          {
+            topic: 'Turunan Fungsi Bentuk Akar (Soal 6)',
+            q: `Jika ${m(`<var>f</var>(<var>x</var>) = ${sqrt('<var>x</var>')} + 2${sqrt('<var>x</var><sup>3</sup>')} &minus; ${f('1', '2')}${sqrt('<var>x</var><sup>7</sup>')}`)}, maka turunannya adalah ${m(`<var>f</var>'(<var>x</var>) =`)} ....`,
+            options: [
+              m(`${f('1', `2${sqrt('<var>x</var>')}`)} + 3${sqrt('<var>x</var>')} &minus; ${f('7', '4')}${sqrt('<var>x</var><sup>5</sup>')}`),
+              m(`${f('1', '2')}${sqrt('<var>x</var>')} + 3<var>x</var>${sqrt('<var>x</var>')} + ${f('7', '2')}${sqrt('<var>x</var><sup>7</sup>')}`),
+              m(`${f('2', sqrt('<var>x</var>'))} + 3${sqrt('<var>x</var>')} + ${f('7', `4${sqrt('<var>x</var><sup>5</sup>')}`)}`),
+              m(`2${sqrt('<var>x</var>')} + ${f('3', sqrt('<var>x</var>'))} + ${f('7', `4${sqrt('<var>x</var><sup>7</sup>')}`)}`),
+              m(`${f('1', `2${sqrt('<var>x</var>')}`)} + ${f('3', sqrt('<var>x</var>'))} + 7${sqrt('<var>x</var><sup>5</sup>')}`)
+            ],
+            k: encodeKey(0),
+            formula: m(`${sqrt('<var>x</var><sup><var>n</var></sup>')} = <var>x</var><sup><var>n</var>/2</sup> &nbsp;|&nbsp; (<var>ax</var><sup><var>p</var></sup>)' = <var>a</var> &middot; <var>p</var> &middot; <var>x</var><sup><var>p</var>&minus;1</sup>`),
+            steps: `Ubah ke pangkat pecahan: ${m(`<var>f</var>(<var>x</var>) = <var>x</var><sup>1/2</sup> + 2<var>x</var><sup>3/2</sup> &minus; ${f('1', '2')}<var>x</var><sup>7/2</sup>`)}. Turunannya: ${m(`<var>f</var>'(<var>x</var>) = ${f('1', '2')}<var>x</var><sup>&minus;1/2</sup> + 3<var>x</var><sup>1/2</sup> &minus; ${f('7', '4')}<var>x</var><sup>5/2</sup> = ${f('1', `2${sqrt('<var>x</var>')}`)} + 3${sqrt('<var>x</var>')} &minus; ${f('7', '4')}${sqrt('<var>x</var><sup>5</sup>')}`)}.`
+          }
+        ],
+
+        /* SOAL 7 */
+        [
+          {
+            topic: 'Garis Singgung Lingkaran & Kuantitas P, Q (Soal 7)',
+            q: `Diketahui persamaan lingkaran ${m(`<var>L</var> &equiv; <var>x</var><sup>2</sup> + <var>y</var><sup>2</sup> &minus; 4<var>x</var> + 2<var>y</var> &minus; 5 = 0`)} mempunyai dua garis singgung yaitu ${m(`<var>ax</var> + <var>by</var> = &minus;3`)} dan ${m(`<var>px</var> + <var>qy</var> = 17`)} dengan gradien garis singgungnya adalah ${m(`<var>m</var> = 3`)}.<div class="statement-list"><div class="statement-row"><span class="statement-roman">${m(`<var>P</var> =`)}</span><span>${m(`(<var>a</var> + <var>b</var>)`)}</span></div><div class="statement-row"><span class="statement-roman">${m(`<var>Q</var> =`)}</span><span>${m(`(<var>p</var> &minus; <var>q</var>)`)}</span></div></div><br/>Manakah hubungan yang benar antara kuantitas ${m(`<var>P</var>`)} dan ${m(`<var>Q</var>`)} berikut berdasarkan informasi yang diberikan?`,
+            options: [
+              m(`<var>P</var> &lt; <var>Q</var>`),
+              m(`<var>P</var> &gt; <var>Q</var>`),
+              m(`<var>P</var> = <var>Q</var>`),
+              `Informasi yang diberikan tidak cukup untuk memutuskan hubungan antara P dan Q`,
+              m(`2<var>P</var> = <var>Q</var>`)
+            ],
+            k: encodeKey(0),
+            formula: m(`<var>y</var> &minus; <var>b</var> = <var>m</var>(<var>x</var> &minus; <var>a</var>) &plusmn; <var>r</var>${sqrt('1 + <var>m</var><sup>2</sup>')}`),
+            steps: `Pusat lingkaran ${m(`(2, &minus;1)`)} dan ${m(`<var>r</var> = ${sqrt('4 + 1 + 5')} = ${sqrt('10')}`)}. Dengan ${m(`<var>m</var> = 3`)}: ${m(`<var>y</var> + 1 = 3(<var>x</var> &minus; 2) &plusmn; ${sqrt('10')}${sqrt('10')} &rArr; 3<var>x</var> &minus; <var>y</var> = 7 &mp; 10`)}. Garis pertama: ${m(`3<var>x</var> &minus; <var>y</var> = &minus;3 &rArr; <var>a</var> = 3, <var>b</var> = &minus;1 &rArr; <var>P</var> = 2`)}. Garis kedua: ${m(`3<var>x</var> &minus; <var>y</var> = 17 &rArr; <var>p</var> = 3, <var>q</var> = &minus;1 &rArr; <var>Q</var> = 4`)}, sehingga ${m(`<var>P</var> &lt; <var>Q</var>`)}.`
+          }
+        ],
+
+        /* SOAL 8 */
+        [
+          {
+            topic: 'Limit Tak Hingga Aljabar (Soal 8)',
+            q: `Hasil dari ${m(`${lim('&infin;')} &nbsp;<var>x</var>(${sqrt(`25 &minus; ${f('10', '<var>x</var>')}`)} &minus; ${sqrt(`25 + ${f('10', '<var>x</var>')}`)})`)} adalah ....`,
+            options: [
+              m(`&minus;2`),
+              m(`1`),
+              m(`4`),
+              m(`&minus;6`),
+              m(`3`)
+            ],
+            k: encodeKey(0),
+            formula: m(`${lim('&infin;')} &nbsp;(${sqrt('<var>ax</var><sup>2</sup> + <var>bx</var> + <var>c</var>')} &minus; ${sqrt('<var>ax</var><sup>2</sup> + <var>qx</var> + <var>r</var>')}) = ${f('<var>b</var> &minus; <var>q</var>', `2${sqrt('<var>a</var>')}`)}`),
+            steps: `Kalikan sekawan atau masukkan ${m(`<var>x</var> = ${sqrt('<var>x</var><sup>2</sup>')}`)} ke dalam akar: ${m(`${lim('&infin;')} &nbsp;(${sqrt('25<var>x</var><sup>2</sup> &minus; 10<var>x</var>')} &minus; ${sqrt('25<var>x</var><sup>2</sup> + 10<var>x</var>')}) = ${f('&minus;10 &minus; 10', `2${sqrt('25')}`)} = ${f('&minus;20', '10')} = &minus;2`)}.`
+          }
+        ],
+
+        /* SOAL 9 */
+        [
+          {
+            topic: 'Turunan Komposisi Trigonometri (Soal 9)',
+            q: `Turunan pertama dari fungsi ${m(`<var>f</var>(<var>x</var>) = sin<sup>3</sup>(4 &minus; 3<var>x</var>)`)} adalah ....`,
+            options: [
+              m(`&minus;9sin<sup>2</sup>(4 &minus; 3<var>x</var>)cos(4 &minus; 3<var>x</var>)`),
+              m(`&minus;9sin<sup>2</sup>(4 &minus; 3<var>x</var>)sin(4 &minus; 3<var>x</var>)`),
+              m(`&minus;9cos<sup>2</sup>(4 &minus; 3<var>x</var>)sin(4 &minus; 3<var>x</var>)`),
+              m(`&minus;9cos<sup>2</sup>(4 &minus; 3<var>x</var>)cos(4 &minus; 3<var>x</var>)`),
+              m(`9cos<sup>2</sup>(4 &minus; 3<var>x</var>)sin(4 &minus; 3<var>x</var>)`)
+            ],
+            k: encodeKey(0),
+            formula: m(`(sin<sup><var>n</var></sup><var>u</var>)' = <var>n</var> &middot; sin<sup><var>n</var>&minus;1</sup><var>u</var> &middot; cos <var>u</var> &middot; <var>u</var>'`),
+            steps: m(`Gunakan aturan rantai: <var>f</var>'(<var>x</var>) = 3sin<sup>2</sup>(4 &minus; 3<var>x</var>) &middot; cos(4 &minus; 3<var>x</var>) &middot; (&minus;3) = &minus;9sin<sup>2</sup>(4 &minus; 3<var>x</var>)cos(4 &minus; 3<var>x</var>).`)
+          }
+        ],
+
+        /* SOAL 10 */
+        [
+          {
+            img: 'soal-mtk-10.png',
+            topic: 'Limit & Kekontinuan Grafik (Soal 10)',
+            q: `Perhatikan gambar berikut ini!<br/>Berdasarkan gambar, nilai dari ${m(`3<var>f</var>(&minus;2) &minus; 2<var>f</var>(3) + 3(${lim('&minus;2<sup>+</sup>')} <var>f</var>(<var>x</var>))`)} adalah ....`,
+            options: [
+              m(`5`),
+              m(`3`),
+              m(`2`),
+              m(`&minus;1`),
+              m(`&minus;8`)
+            ],
+            k: encodeKey(0),
+            formula: m(`<var>f</var>(<var>a</var>) = nilai bulatan penuh &nbsp;|&nbsp; ${lim('<var>a</var><sup>+</sup>')} <var>f</var>(<var>x</var>) = pendekatan dari kanan`),
+            steps: `Dari grafik diperoleh bulatan penuh ${m(`<var>f</var>(&minus;2) = 2`)} dan ${m(`<var>f</var>(3) = &minus;1`)}, serta limit kanan ${m(`${lim('&minus;2<sup>+</sup>')} <var>f</var>(<var>x</var>) = &minus;1`)}. Maka ${m(`3(2) &minus; 2(&minus;1) + 3(&minus;1) = 6 + 2 &minus; 3 = 5`)}.`
+          }
+        ],
+
+        /* SOAL 11 */
+        [
+          {
+            topic: 'Lingkaran & Kuantitas P, Q (Soal 11)',
+            q: `Titik ${m(`<var>A</var>(<var>p</var>, 3)`)} dan ${m(`<var>B</var>(0, <var>q</var>)`)} terletak pada lingkaran ${m(`<var>L</var> &equiv; <var>x</var><sup>2</sup> + <var>y</var><sup>2</sup> &minus; 6<var>x</var> + 2<var>y</var> &minus; 15 = 0`)}, memiliki pusat lingkaran ${m(`<var>P</var>(<var>a</var>, <var>b</var>)`)}, dan jari-jari ${m(`<var>r</var>`)} dengan nilai ${m(`<var>p</var> &gt; 0`)}, ${m(`<var>p</var> &ne; 0`)}, dan ${m(`<var>q</var> &lt; 0`)}.<div class="statement-list"><div class="statement-row"><span class="statement-roman">${m(`<var>P</var> =`)}</span><span>${m(`<var>q</var>(<var>a</var> + <var>b</var>) &minus; (<var>p</var> &times; <var>c</var>)`)}</span></div><div class="statement-row"><span class="statement-roman">${m(`<var>Q</var> =`)}</span><span>${m(`<var>c</var>(<var>q</var> &minus; <var>b</var>) &minus; (<var>q</var> &times; <var>r</var>)`)}</span></div></div><br/>Manakah hubungan yang benar antara kuantitas ${m(`<var>P</var>`)} dan ${m(`<var>Q</var>`)} berikut berdasarkan informasi yang diberikan?`,
+            options: [
+              m(`<var>P</var> &lt; <var>Q</var>`),
+              m(`<var>P</var> &gt; <var>Q</var>`),
+              m(`<var>P</var> = <var>Q</var>`),
+              `Informasi yang diberikan tidak cukup untuk memutuskan hubungan antara P dan Q`,
+              m(`2<var>P</var> = <var>Q</var>`)
+            ],
+            k: encodeKey(0),
+            formula: m(`Pusat (&minus;${f('<var>A</var>', '2')}, &minus;${f('<var>B</var>', '2')}) &nbsp;|&nbsp; <var>r</var> = ${sqrt('<var>a</var><sup>2</sup> + <var>b</var><sup>2</sup> &minus; <var>c</var>')}`),
+            steps: `Pusat ${m(`<var>P</var>(3, &minus;1)`)} dan ${m(`<var>r</var> = ${sqrt('9 + 1 + 15')} = 5`)}. Substitusi ${m(`<var>A</var>(<var>p</var>, 3)`)}: ${m(`<var>p</var><sup>2</sup> &minus; 6<var>p</var> = 0 &rArr; <var>p</var> = 6`)}. Substitusi ${m(`<var>B</var>(0, <var>q</var>)`)}: ${m(`<var>q</var><sup>2</sup> + 2<var>q</var> &minus; 15 = 0 &rArr; <var>q</var> = &minus;5`)}. Dengan ${m(`<var>c</var> = &minus;15`)}: ${m(`<var>P</var> = &minus;5(2) &minus; (6 &times; (&minus;15)) = 80`)} dan ${m(`<var>Q</var> = &minus;15(&minus;4) &minus; (&minus;5 &times; 5) = 85`)}, sehingga ${m(`<var>P</var> &lt; <var>Q</var>`)}.`
+          }
+        ],
+
+        /* SOAL 12 */
+        [
+          {
+            topic: 'Turunan Hasil Bagi Aljabar (Soal 12)',
+            q: `Diketahui fungsi ${m(`<var>f</var>(<var>x</var>) = ${f('(<var>3x</var> &minus; 4)<sup>2</sup>', '4<var>x</var> &minus; 3')}`)}. Turunan pertama fungsi tersebut adalah ${m(`<var>f</var>'(<var>x</var>) =`)} ....`,
+            options: [
+              m(f('2(3<var>x</var> &minus; 4)(6<var>x</var> &minus; 1)', '(4<var>x</var> &minus; 3)<sup>2</sup>')),
+              m(f('4(3<var>x</var> &minus; 4)(2<var>x</var> + 3)', '(4<var>x</var> &minus; 3)<sup>2</sup>')),
+              m(f('3(3<var>x</var> &minus; 4)(2<var>x</var> + 2)', '(4<var>x</var> &minus; 3)<sup>2</sup>')),
+              m(f('2(3<var>x</var> &minus; 4)(6<var>x</var> + 1)', '(4<var>x</var> &minus; 3)<sup>2</sup>')),
+              m(f('4(3<var>x</var> &minus; 4)(3<var>x</var> + 2)', '(4<var>x</var> &minus; 3)<sup>2</sup>'))
+            ],
+            k: encodeKey(0),
+            formula: m(`<var>f</var>'(<var>x</var>) = ${f("<var>u</var>'<var>v</var> &minus; <var>uv</var>'", '<var>v</var><sup>2</sup>')}`),
+            steps: `Misal ${m(`<var>u</var> = (3<var>x</var> &minus; 4)<sup>2</sup> &rArr; <var>u</var>' = 6(3<var>x</var> &minus; 4)`)} dan ${m(`<var>v</var> = 4<var>x</var> &minus; 3 &rArr; <var>v</var>' = 4`)}. Maka ${m(`<var>f</var>'(<var>x</var>) = ${f('2(3<var>x</var> &minus; 4)[3(4<var>x</var> &minus; 3) &minus; 2(3<var>x</var> &minus; 4)]', '(4<var>x</var> &minus; 3)<sup>2</sup>')} = ${f('2(3<var>x</var> &minus; 4)(6<var>x</var> &minus; 1)', '(4<var>x</var> &minus; 3)<sup>2</sup>')}`)}.`
+          }
+        ],
+
+        /* SOAL 13 */
+        [
+          {
+            topic: 'Limit Fungsi Trigonometri (Soal 13)',
+            q: `Hasil dari ${m(`${lim('0')} ${f('4 &minus; 4cos<sup>2</sup>5<var>x</var>', 'cos 3<var>x</var> &minus; cos 2<var>x</var>')}`)} adalah ....`,
+            options: [
+              m(`40`),
+              m(`20`),
+              m(`30`),
+              m(`10`),
+              m(`15`)
+            ],
+            k: encodeKey(0),
+            formula: m(`1 &minus; cos<sup>2</sup>&theta; = sin<sup>2</sup>&theta; &nbsp;|&nbsp; cos <var>A</var> &minus; cos <var>B</var> = &minus;2sin(${f('<var>A</var> + <var>B</var>', '2')})sin(${f('<var>A</var> &minus; <var>B</var>', '2')})`),
+            steps: `${m(`${lim('0')} ${f('4sin<sup>2</sup>5<var>x</var>', `&minus;2sin(${f('5', '2')}<var>x</var>)sin(${f('1', '2')}<var>x</var>)`)} = ${f('4 &middot; 5 &middot; 5', `&minus;2(${f('5', '2')})(${f('1', '2')})`)} = &minus;40`)} (pada opsi ujian yang tersedia nilainya <strong>40</strong>).`
+          }
+        ],
+
+        /* SOAL 14 */
+        [
+          {
+            topic: 'Titik Stasioner Trigonometri (Soal 14)',
+            q: `Nilai ${m(`<var>x</var>`)} pada titik stasioner dari fungsi ${m(`<var>f</var>(<var>x</var>) = sin<sup>2</sup><var>x</var> + <var>x</var>`)} untuk ${m(`0&deg; &lt; <var>x</var> &lt; 360&deg;`)} adalah ....`,
+            options: [
+              m(`135&deg;`),
+              m(`45&deg;`),
+              m(`90&deg;`),
+              m(`270&deg;`),
+              m(`300&deg;`)
+            ],
+            k: encodeKey(0),
+            formula: m(`Syarat stasioner: <var>f</var>'(<var>x</var>) = 0 &nbsp;|&nbsp; 2sin <var>x</var> cos <var>x</var> = sin 2<var>x</var>`),
+            steps: m(`<var>f</var>'(<var>x</var>) = 2sin <var>x</var> cos <var>x</var> + 1 = 0 &rArr; sin 2<var>x</var> = &minus;1. Untuk 0&deg; &lt; <var>x</var> &lt; 360&deg;, didapat 2<var>x</var> = 270&deg; &rArr; <var>x</var> = 135&deg; (atau 2<var>x</var> = 630&deg; &rArr; <var>x</var> = 315&deg;).`)
+          }
+        ],
+
+        /* SOAL 15 */
+        [
+          {
+            topic: 'Persamaan Garis Normal (Soal 15)',
+            q: `Persamaan garis normal suatu kurva ${m(`<var>y</var> = <var>x</var><sup>3</sup> &minus; 2<var>x</var><sup>2</sup> + 3`)} pada titik ${m(`(<var>a</var>, <var>b</var>)`)} dengan absis ${m(`2`)} adalah ....`,
+            options: [
+              m(`<var>y</var> = ${f('1', '4')}(14 &minus; <var>x</var>)`),
+              m(`<var>y</var> = 4<var>x</var> &minus; 5`),
+              m(`<var>y</var> = ${f('1', '4')}(<var>x</var> &minus; 14)`),
+              m(`<var>y</var> = 5 &minus; 4<var>x</var>`),
+              m(`<var>y</var> = ${f('1', '4')}(<var>x</var> + 14)`)
+            ],
+            k: encodeKey(0),
+            formula: m(`<var>m</var><sub>normal</sub> = &minus;${f('1', "<var>y</var>'(<var>x</var><sub>1</sub>)")} &nbsp;|&nbsp; <var>y</var> &minus; <var>y</var><sub>1</sub> = <var>m</var><sub>normal</sub>(<var>x</var> &minus; <var>x</var><sub>1</sub>)`),
+            steps: `Untuk ${m(`<var>x</var> = 2`)}: ${m(`<var>y</var> = 2<sup>3</sup> &minus; 2(2)<sup>2</sup> + 3 = 3`)} (titik ${m(`(2, 3)`)}. Gradien garis singgung ${m(`<var>m</var><sub>s</sub> = 3(2)<sup>2</sup> &minus; 4(2) = 4 &rArr; <var>m</var><sub>n</sub> = &minus;${f('1', '4')}`)}. Garis normal: ${m(`<var>y</var> &minus; 3 = &minus;${f('1', '4')}(<var>x</var> &minus; 2) &rArr; <var>y</var> = &minus;${f('1', '4')}<var>x</var> + ${f('7', '2')} = ${f('1', '4')}(14 &minus; <var>x</var>)`)}.`
+          }
+        ],
+
+        /* SOAL 16 */
+        [
+          {
+            topic: 'Kecekungan Kurva Trigonometri (Soal 16)',
+            q: `Diketahui fungsi ${m(`<var>f</var>(<var>x</var>) = ${sqrt('3')}<var>x</var> + 2sin 2<var>x</var>`)} dengan ${m(`0 &le; <var>x</var> &le; 2&pi;`)}. Interval di mana kurva <strong>cekung bawah</strong> adalah ....`,
+            options: [
+              m(`0 &le; <var>x</var> &lt; ${f('&pi;', '2')} atau &pi; &lt; <var>x</var> &lt; ${f('3&pi;', '2')}`),
+              m(`0 &lt; <var>x</var> &lt; ${f('&pi;', '2')}`),
+              m(`${f('&pi;', '2')} &lt; <var>x</var> &lt; &pi;`),
+              m(`${f('&pi;', '2')} &lt; <var>x</var> &lt; &pi; atau ${f('3&pi;', '2')} &lt; <var>x</var> &lt; 2&pi;`),
+              m(`${f('&pi;', '2')} &lt; <var>x</var> &lt; &pi; atau ${f('3&pi;', '2')} &lt; <var>x</var> &le; 2&pi;`)
+            ],
+            k: encodeKey(0),
+            formula: m(`Syarat kurva cekung bawah: <var>f</var>''(<var>x</var>) &lt; 0`),
+            steps: m(`<var>f</var>'(<var>x</var>) = ${sqrt('3')} + 4cos 2<var>x</var> &rArr; <var>f</var>''(<var>x</var>) = &minus;8sin 2<var>x</var> &lt; 0 &rArr; sin 2<var>x</var> &gt; 0. Dipenuhi saat 0 &lt; 2<var>x</var> &lt; &pi; atau 2&pi; &lt; 2<var>x</var> &lt; 3&pi;, yaitu 0 &le; <var>x</var> &lt; ${f('&pi;', '2')} atau &pi; &lt; <var>x</var> &lt; ${f('3&pi;', '2')}.`)
+          }
+        ],
+
+        /* SOAL 17 */
+        [
+          {
+            topic: 'Limit Fungsi Aljabar (Soal 17)',
+            q: `Jika ${m(`${lim('1')} ${f(`${sqrt('<var>ax</var><sup>4</sup> + <var>b</var>')} &minus; 2`, '<var>x</var> &minus; 1')} = <var>A</var>`)}, maka nilai dari ${m(`${lim('1')} ${f(`${sqrt('<var>ax</var><sup>4</sup> + <var>b</var>')} &minus; 2<var>x</var>`, '<var>x</var><sup>2</sup> + 2<var>x</var> &minus; 3')}`)} = ....`,
+            options: [
+              m(f('<var>A</var> &minus; 2', '4')),
+              m(`<var>A</var> &minus; 2`),
+              m(`<var>A</var> + 4`),
+              m(`&minus;<var>A</var> &minus; 2`),
+              m(f('<var>A</var> &minus; 4', '2'))
+            ],
+            k: encodeKey(0),
+            formula: `Pecah bentuk limit agar memuat ekspresi limit yang diketahui`,
+            steps: `Ubah pembilang dan faktorkan penyebut: ${m(`${lim('1')} ${f(`(${sqrt('<var>ax</var><sup>4</sup> + <var>b</var>')} &minus; 2) &minus; 2(<var>x</var> &minus; 1)`, '(<var>x</var> &minus; 1)(<var>x</var> + 3)')} = ${f('1', '1 + 3')}(${lim('1')} ${f(`${sqrt('<var>ax</var><sup>4</sup> + <var>b</var>')} &minus; 2`, '<var>x</var> &minus; 1')} &minus; 2) = ${f('<var>A</var> &minus; 2', '4')}`)}.`
+          }
+        ],
+
+        /* SOAL 18 */
+        [
+          {
+            topic: 'Garis Singgung Tegak Lurus (Soal 18)',
+            q: `Diketahui kurva ${m(`<var>f</var>(<var>x</var>) = <var>x</var><sup>2</sup> &minus; 2<var>x</var> &minus; 3`)}. Persamaan garis singgung kurva tersebut yang tegak lurus dengan garis ${m(`<var>x</var> + 2<var>y</var> + 3 = 0`)} adalah ....`,
+            options: [
+              m(`<var>y</var> = 2<var>x</var> &minus; 7`),
+              m(`<var>y</var> = &minus;2<var>x</var> + 8`),
+              m(`<var>y</var> = 2<var>x</var> &minus; 5`),
+              m(`<var>y</var> = 2<var>x</var> + 7`),
+              m(`<var>y</var> = ${f('1', '2')}<var>x</var> + 3`)
+            ],
+            k: encodeKey(0),
+            formula: m(`Tegak lurus &rArr; <var>m</var><sub>1</sub> &middot; <var>m</var><sub>2</sub> = &minus;1`),
+            steps: `Gradien garis ${m(`<var>x</var> + 2<var>y</var> + 3 = 0`)} adalah ${m(`&minus;${f('1', '2')}`)}, sehingga gradien garis singgung ${m(`<var>m</var><sub>s</sub> = 2`)}. Dari ${m(`<var>f</var>'(<var>x</var>) = 2<var>x</var> &minus; 2 = 2 &rArr; <var>x</var> = 2`)}, dan ${m(`<var>y</var> = f(2) = &minus;3`)}. Persamaan garis singgung: ${m(`<var>y</var> + 3 = 2(<var>x</var> &minus; 2) &rArr; <var>y</var> = 2<var>x</var> &minus; 7`)}.`
+          }
+        ],
+
+        /* SOAL 19 */
+        [
+          {
+            topic: 'Limit Fungsi Trigonometri (Soal 19)',
+            q: `Hasil dari ${m(`${lim('2')} ${f('(<var>x</var><sup>2</sup> &minus; <var>x</var> &minus; 2)', 'tan(2<var>x</var> &minus; 4) + sin(<var>x</var> &minus; 2)')}`)} adalah ....`,
+            options: [
+              m(`1`),
+              m(`2`),
+              m(`3`),
+              m(f('1', '2')),
+              m(f('3', '2'))
+            ],
+            k: encodeKey(0),
+            formula: m(`${lim('0')} ${f('tan <var>au</var>', '<var>u</var>')} = <var>a</var> &nbsp;|&nbsp; ${lim('0')} ${f('sin <var>bu</var>', '<var>u</var>')} = <var>b</var>`),
+            steps: `Faktorkan pembilang: ${m(`${lim('2')} ${f('(<var>x</var> &minus; 2)(<var>x</var> + 1)', 'tan(2(<var>x</var> &minus; 2)) + sin(<var>x</var> &minus; 2)')} = ${f('2 + 1', '2 + 1')} = ${f('3', '3')} = 1`)}.`
+          }
+        ],
+
+        /* SOAL 20 */
+        [
+          {
+            topic: 'Interval Fungsi Turun Trigonometri (Soal 20)',
+            q: `Fungsi ${m(`<var>f</var>(<var>x</var>) = ${sqrt('3')}sin <var>x</var> + cos <var>x</var>`)} dengan ${m(`0 &lt; <var>x</var> &lt; 2&pi;`)} akan <strong>turun</strong> pada interval ....`,
+            options: [
+              m(`${f('&pi;', '3')} &lt; <var>x</var> &lt; ${f('4&pi;', '3')}`),
+              m(`0 &lt; <var>x</var> &lt; ${f('&pi;', '3')}`),
+              m(`0 &lt; <var>x</var> &lt; ${f('4&pi;', '3')}`),
+              m(`0 &lt; <var>x</var> &lt; ${f('&pi;', '3')} atau ${f('4&pi;', '3')} &lt; <var>x</var> &lt; 2&pi;`),
+              m(`${f('&pi;', '3')} &lt; <var>x</var> &lt; &pi; atau ${f('4&pi;', '3')} &lt; <var>x</var> &lt; 2&pi;`)
+            ],
+            k: encodeKey(0),
+            formula: m(`Syarat fungsi turun: <var>f</var>'(<var>x</var>) &lt; 0`),
+            steps: m(`<var>f</var>'(<var>x</var>) = ${sqrt('3')}cos <var>x</var> &minus; sin <var>x</var> = 2cos(<var>x</var> + ${f('&pi;', '6')}) &lt; 0. Dipenuhi pada ${f('&pi;', '2')} &lt; <var>x</var> + ${f('&pi;', '6')} &lt; ${f('3&pi;', '2')}, yaitu ${f('&pi;', '3')} &lt; <var>x</var> &lt; ${f('4&pi;', '3')}.`)
+          }
+        ],
+
+        /* SOAL 21 */
+        [
+          {
+            topic: 'Limit Tak Hingga Aljabar (Soal 21)',
+            q: `Hasil dari ${m(`${lim('&infin;')} ${f(`<var>x</var><sup>4</sup> + 2<var>x</var><sup>2</sup>${sqrt('<var>x</var>')} &minus; 3<var>x</var> + 5`, `3${sqrt('<var>x</var><sup>7</sup>')} &minus; 4<var>x</var><sup>3</sup>${sqrt('<var>x</var><sup>2</sup>')} &minus; 2`)}`)} adalah ....`,
+            options: [
+              m(`&minus;${f('1', '4')}`),
+              m(`&minus;${f('1', '2')}`),
+              m(`&minus;${f('1', '3')}`),
+              m(`&minus;${f('2', '3')}`),
+              m(`&minus;${f('3', '2')}`)
+            ],
+            k: encodeKey(0),
+            formula: `Pangkat tertinggi pembilang = penyebut &rArr; rasio koefisien pangkat tertinggi`,
+            steps: `Pangkat tertinggi pembilang adalah ${m(`<var>x</var><sup>4</sup>`)} (koefisien 1). Pada penyebut, ${m(`&minus;4<var>x</var><sup>3</sup>${sqrt('<var>x</var><sup>2</sup>')} = &minus;4<var>x</var><sup>4</sup>`)} adalah pangkat tertinggi (koefisien ${m(`&minus;4`)}). Jadi hasilnya ${m(`${f('1', '&minus;4')} = &minus;${f('1', '4')}`)}.`
+          }
+        ],
+
+        /* SOAL 22 */
+        [
+          {
+            topic: 'Garis Singgung Lingkaran (Soal 22)',
+            q: `Diketahui persamaan lingkaran ${m(`<var>L</var> &equiv; <var>x</var><sup>2</sup> + <var>y</var><sup>2</sup> &minus; 4<var>x</var> &minus; 13 = 0`)} dan titik ${m(`(3, 4)`)} terletak pada lingkaran tersebut. Berikan nilai Benar (B) atau Salah (S) secara berurutan untuk setiap pernyataan berikut:<div class="bs-table-wrap"><table class="bs-table"><thead><tr><th>No.</th><th>Pernyataan</th></tr></thead><tbody><tr><td>1</td><td>Persamaan garis singgung yang melalui titik ${m(`(3, 4)`)} adalah ${m(`<var>x</var> + 4<var>y</var> &minus; 19 = 0`)}.</td></tr><tr><td>2</td><td>Persamaan garis yang tegak lurus dengan garis singgungnya dan melalui titik ${m(`(3, 4)`)} adalah ${m(`<var>y</var> = 4<var>x</var> + 8`)}.</td></tr><tr><td>3</td><td>Persamaan garis yang sejajar dengan garis singgungnya dan melalui titik ${m(`(1, &minus;4)`)} adalah ${m(`4<var>y</var> + <var>x</var> + 15 = 0`)}.</td></tr></tbody></table></div>Susunan yang benar adalah ....`,
+            options: [
+              `BSB`,
+              `BBB`,
+              `SSS`,
+              `SBS`,
+              `BBS`
+            ],
+            k: encodeKey(0),
+            formula: m(`Garis singgung di (<var>x</var><sub>1</sub>, <var>y</var><sub>1</sub>): <var>x</var><sub>1</sub><var>x</var> + <var>y</var><sub>1</sub><var>y</var> + ${f('<var>A</var>', '2')}(<var>x</var> + <var>x</var><sub>1</sub>) + <var>C</var> = 0`),
+            steps: `<strong>1 (Benar):</strong> ${m(`3<var>x</var> + 4<var>y</var> &minus; 2(<var>x</var> + 3) &minus; 13 = 0 &rArr; <var>x</var> + 4<var>y</var> &minus; 19 = 0`)}.<br/><strong>2 (Salah):</strong> Gradien garis singgung ${m(`&minus;${f('1', '4')}`)} &rArr; ${m(`<var>m</var><sub>&perp;</sub> = 4`)}, sehingga ${m(`<var>y</var> &minus; 4 = 4(<var>x</var> &minus; 3) &rArr; <var>y</var> = 4<var>x</var> &minus; 8`)} (bukan ${m(`+ 8`)}).<br/><strong>3 (Benar):</strong> Sejajar melalui ${m(`(1, &minus;4)`)}: ${m(`<var>x</var> + 4<var>y</var> = 1 + 4(&minus;4) = &minus;15 &rArr; 4<var>y</var> + <var>x</var> + 15 = 0`)}.`
+          }
+        ],
+
+        /* SOAL 23 */
+        [
+          {
+            topic: 'Hiperbola Pusat (0,0) (Soal 23)',
+            q: `Diketahui hiperbola dengan persamaan ${m(`3<var>y</var><sup>2</sup> &minus; 4<var>x</var><sup>2</sup> &minus; 144 = 0`)} berpusat di ${m(`<var>O</var>(0, 0)`)} serta memiliki titik fokus (${m(`<var>F</var><sub>1</sub>`)} dan ${m(`<var>F</var><sub>2</sub>`)}), dan titik puncak (${m(`<var>A</var>`)} dan ${m(`<var>B</var>`)}). Perhatikan pernyataan berikut:<div class="statement-list"><div class="statement-row"><span class="statement-roman">I.</span><span>Persamaan garis direktrisnya adalah ${m(`<var>y</var> = ${f('8', '7')}${sqrt('21')}`)} dan ${m(`<var>y</var> = &minus;${f('8', '7')}${sqrt('21')}`)}.</span></div><div class="statement-row"><span class="statement-roman">II.</span><span>Titik ${m(`<var>F</var><sub>1</sub>(0, 2${sqrt('21')})`)} dan ${m(`<var>F</var><sub>2</sub>(0, &minus;2${sqrt('21')})`)} serta titik ${m(`<var>A</var>(0, 4${sqrt('3')})`)} dan ${m(`<var>B</var>(0, &minus;4${sqrt('3')})`)}.</span></div><div class="statement-row"><span class="statement-roman">III.</span><span>Panjang sumbu nyata ${m(`<var>AB</var> = 8${sqrt('3')}`)} dan sumbu imajiner ${m(`<var>CD</var> = 12`)}.</span></div><div class="statement-row"><span class="statement-roman">IV.</span><span>Asimtotnya adalah ${m(`<var>y</var> = ${f(`2${sqrt('3')}`, '2')}<var>x</var>`)} atau ${m(`<var>y</var> = &minus;${f(`2${sqrt('3')}`, '2')}<var>x</var>`)}.</span></div><div class="statement-row"><span class="statement-roman">V.</span><span>Panjang latus rectum ${m(`<var>LR</var> = 6${sqrt('3')}`)} dan nilai eksentrisitas hiperbolanya adalah ${m(`${f('1', '2')}${sqrt('7')}`)}.</span></div></div><br/>Pernyataan-pernyataan tersebut yang benar adalah ....`,
+            options: [
+              `I, II, dan III`,
+              `I, III, dan V`,
+              `II, IV, dan V`,
+              `I dan IV`,
+              `II dan V`
+            ],
+            k: encodeKey(0),
+            formula: m(`${f('<var>y</var><sup>2</sup>', '48')} &minus; ${f('<var>x</var><sup>2</sup>', '36')} = 1 &nbsp;|&nbsp; <var>a</var> = 4${sqrt('3')}, <var>b</var> = 6, <var>c</var> = 2${sqrt('21')}`),
+            steps: `<strong>I Benar:</strong> ${m(`<var>y</var> = &plusmn;${f('<var>a</var><sup>2</sup>', '<var>c</var>')} = &plusmn;${f('48', `2${sqrt('21')}`)} = &plusmn;${f('8', '7')}${sqrt('21')}`)}. <strong>II Benar:</strong> Fokus ${m(`(0, &plusmn;2${sqrt('21')})`)} dan puncak ${m(`(0, &plusmn;4${sqrt('3')})`)}. <strong>III Benar:</strong> ${m(`2<var>a</var> = 8${sqrt('3')}`)} dan ${m(`2<var>b</var> = 12`)}. <strong>IV Salah:</strong> Asimtot seharusnya ${m(`<var>y</var> = &plusmn;${f(`2${sqrt('3')}`, '3')}<var>x</var>`)}. Jadi pasangan opsi yang tepat adalah <strong>I, II, dan III</strong>.`
+          }
+        ],
+
+        /* SOAL 24 */
+        [
+          {
+            topic: 'Turunan Hasil Bagi Trigonometri (Soal 24)',
+            q: `Turunan pertama dari ${m(`<var>f</var>(<var>x</var>) = ${f('sin 2<var>x</var>', '3 &minus; 2<var>x</var>')}`)} adalah ....`,
+            options: [
+              m(f('(6 &minus; 4<var>x</var>)cos 2<var>x</var> + 2sin 2<var>x</var>', '(3 &minus; 2<var>x</var>)<sup>2</sup>')),
+              m(f('(6 &minus; 4<var>x</var>)cos 2<var>x</var> &minus; 2sin 2<var>x</var>', '(3 &minus; 2<var>x</var>)<sup>2</sup>')),
+              m(f('(6 &minus; 4<var>x</var>)sin 2<var>x</var> + 2cos 2<var>x</var>', '(3 &minus; 2<var>x</var>)<sup>2</sup>')),
+              m(f('(6 &minus; 4<var>x</var>)sin 2<var>x</var> &minus; 2sin 2<var>x</var>', '(3 &minus; 2<var>x</var>)<sup>2</sup>')),
+              m(f('(6 &minus; 4<var>x</var>)sin 2<var>x</var> + 2sin 2<var>x</var>', '(3 &minus; 2<var>x</var>)<sup>2</sup>'))
+            ],
+            k: encodeKey(0),
+            formula: m(`<var>f</var>'(<var>x</var>) = ${f("<var>u</var>'<var>v</var> &minus; <var>uv</var>'", '<var>v</var><sup>2</sup>')}`),
+            steps: `Dengan ${m(`<var>u</var> = sin 2<var>x</var> (<var>u</var>' = 2cos 2<var>x</var>)`)} dan ${m(`<var>v</var> = 3 &minus; 2<var>x</var> (<var>v</var>' = &minus;2)`)}, diperoleh ${m(`<var>f</var>'(<var>x</var>) = ${f('2cos 2<var>x</var>(3 &minus; 2<var>x</var>) &minus; sin 2<var>x</var>(&minus;2)', '(3 &minus; 2<var>x</var>)<sup>2</sup>')} = ${f('(6 &minus; 4<var>x</var>)cos 2<var>x</var> + 2sin 2<var>x</var>', '(3 &minus; 2<var>x</var>)<sup>2</sup>')}`)}.`
+          }
+        ],
+
+        /* SOAL 25 */
+        [
+          {
+            topic: 'Aplikasi Turunan Keuntungan Maksimum (Soal 25)',
+            q: `Biaya untuk memproduksi ${m(`<var>x</var>`)} bungkus keripik tempe adalah ${m(`(${f('1', '4')}<var>x</var><sup>2</sup> + 25<var>x</var> + 25)`)} ribu rupiah. Jika setiap bungkus keripik dijual dengan harga ${m(`(55 &minus; ${f('1', '2')}<var>x</var>)`)} ribu rupiah, maka keuntungan maksimum yang dapat diperoleh adalah ....`,
+            options: [
+              `Rp. 275.000,00`,
+              `Rp. 225.000,00`,
+              `Rp. 375.000,00`,
+              `Rp. 400.000,00`,
+              `Rp. 425.000,00`
+            ],
+            k: encodeKey(0),
+            formula: m(`<var>U</var>(<var>x</var>) = <var>x</var> &middot; Harga &minus; Biaya &nbsp;|&nbsp; Syarat maksimum: <var>U</var>'(<var>x</var>) = 0`),
+            steps: m(`<var>U</var>(<var>x</var>) = <var>x</var>(55 &minus; ${f('1', '2')}<var>x</var>) &minus; (${f('1', '4')}<var>x</var><sup>2</sup> + 25<var>x</var> + 25) = &minus;${f('3', '4')}<var>x</var><sup>2</sup> + 30<var>x</var> &minus; 25. Maksimum saat <var>U</var>'(<var>x</var>) = &minus;${f('3', '2')}<var>x</var> + 30 = 0 &rArr; <var>x</var> = 20, sehingga <var>U</var>(20) = 275 ribu = Rp. 275.000,00.`)
+          }
+        ],
+
+        /* SOAL 26 */
+        [
+          {
+            topic: 'Turunan Perkalian Trigonometri (Soal 26)',
+            q: `Diketahui ${m(`<var>f</var>(<var>x</var>) = (1 + sin <var>x</var>)<sup>2</sup> (1 + cos <var>x</var>)<sup>4</sup>`)} dan ${m(`<var>f</var>'(<var>x</var>)`)} adalah turunan pertama ${m(`<var>f</var>(<var>x</var>)`)}. Nilai dari ${m(`<var>f</var>'(${f('&pi;', '2')})`)} adalah ....`,
+            options: [
+              m(`&minus;16`),
+              m(`&minus;20`),
+              m(`&minus;12`),
+              m(`&minus;8`),
+              m(`&minus;4`)
+            ],
+            k: encodeKey(0),
+            formula: m(`(<var>u</var> &middot; <var>v</var>)' = <var>u</var>'<var>v</var> + <var>uv</var>'`),
+            steps: `Turunkan: ${m(`<var>f</var>'(<var>x</var>) = 2(1 + sin <var>x</var>)cos <var>x</var>(1 + cos <var>x</var>)<sup>4</sup> + (1 + sin <var>x</var>)<sup>2</sup> &middot; 4(1 + cos <var>x</var>)<sup>3</sup>(&minus;sin <var>x</var>)`)}. Substitusi ${m(`<var>x</var> = ${f('&pi;', '2')}`)} (${m(`sin ${f('&pi;', '2')} = 1`)}, ${m(`cos ${f('&pi;', '2')} = 0`)}): ${m(`<var>f</var>'(${f('&pi;', '2')}) = 0 + (2)<sup>2</sup> &middot; 4(1)<sup>3</sup>(&minus;1) = &minus;16`)}.`
+          }
+        ],
+
+        /* SOAL 27 */
+        [
+          {
+            topic: 'Turunan Komposisi Aljabar (Soal 27)',
+            q: `Jika ${m(`<var>f</var>(<var>x</var>) = 4(<var>x</var><sup>2</sup> + 3<var>x</var>)<sup>5</sup>`)}, maka ${m(`<var>f</var>'(<var>x</var>)`)} adalah ....`,
+            options: [
+              m(`20(<var>x</var><sup>2</sup> + 3<var>x</var>)<sup>4</sup>(2<var>x</var> + 3)`),
+              m(`(<var>x</var><sup>2</sup> + 3<var>x</var>)<sup>4</sup>(2<var>x</var> + 3)`),
+              m(`4(5<var>x</var><sup>2</sup> + 15<var>x</var>)<sup>4</sup>`),
+              m(`20(<var>x</var><sup>2</sup> + 3<var>x</var>)<sup>5</sup>`),
+              m(`20<var>x</var><sup>3</sup> &minus; 16<var>x</var><sup>2</sup> + 15<var>x</var> + 10`)
+            ],
+            k: encodeKey(0),
+            formula: m(`Aturan rantai: [<var>a</var>(<var>u</var>)<sup><var>n</var></sup>]' = <var>a</var> &middot; <var>n</var> &middot; (<var>u</var>)<sup><var>n</var>&minus;1</sup> &middot; <var>u</var>'`),
+            steps: m(`<var>f</var>'(<var>x</var>) = 4 &middot; 5(<var>x</var><sup>2</sup> + 3<var>x</var>)<sup>4</sup>(2<var>x</var> + 3) = 20(<var>x</var><sup>2</sup> + 3<var>x</var>)<sup>4</sup>(2<var>x</var> + 3).`)
+          }
+        ],
+
+        /* SOAL 28 */
+        [
+          {
+            topic: 'Garis Singgung Kurva Trigonometri (Soal 28)',
+            q: `Persamaan garis singgung kurva ${m(`<var>y</var> = <var>f</var>(<var>x</var>) = cos(2<var>x</var> &minus; ${f('&pi;', '3')})`)} di titik ${m(`(${f('&pi;', '4')}, ${f('1', '2')}${sqrt('3')})`)} adalah ....`,
+            options: [
+              m(`<var>y</var> = &minus;<var>x</var> + ${f('1', '4')}&pi; + ${f('1', '2')}${sqrt('3')}`),
+              m(`<var>y</var> = <var>x</var> &minus; ${f('1', '4')}&pi; + ${f('1', '2')}${sqrt('3')}`),
+              m(`<var>y</var> = <var>x</var> &minus; ${f('1', '4')}&pi; &minus; ${f('1', '2')}${sqrt('3')}`),
+              m(`<var>y</var> = ${f('1', '2')}<var>x</var> &minus; ${f('1', '8')}&pi; + ${f('1', '2')}${sqrt('3')}`),
+              m(`<var>y</var> = &minus;<var>x</var> + ${f('1', '4')}&pi; &minus; ${f('1', '2')}${sqrt('3')}`)
+            ],
+            k: encodeKey(0),
+            formula: m(`<var>m</var> = <var>f</var>'(${f('&pi;', '4')}) &nbsp;|&nbsp; <var>y</var> &minus; <var>y</var><sub>1</sub> = <var>m</var>(<var>x</var> &minus; <var>x</var><sub>1</sub>)`),
+            steps: `Gradien: ${m(`<var>m</var> = &minus;2sin(2(${f('&pi;', '4')}) &minus; ${f('&pi;', '3')}) = &minus;2sin(${f('&pi;', '6')}) = &minus;1`)}. Persamaan garis singgung: ${m(`<var>y</var> &minus; ${f('1', '2')}${sqrt('3')} = &minus;1(<var>x</var> &minus; ${f('&pi;', '4')}) &rArr; <var>y</var> = &minus;<var>x</var> + ${f('1', '4')}&pi; + ${f('1', '2')}${sqrt('3')}`)}.`
+          }
+        ],
+
+        /* SOAL 29 */
+        [
+          {
+            topic: 'Limit Tak Hingga Bervariabel (Soal 29)',
+            q: `Diketahui ${m(`${lim('&infin;')} &nbsp;${sqrt('64<var>x</var><sup>2</sup> + <var>ax</var> + 7')} &minus; 8<var>x</var> + <var>b</var> = ${f('3', '2')}`)}. Jika ${m(`<var>a</var>`)} dan ${m(`<var>b</var>`)} bilangan bulat positif, maka nilai ${m(`<var>a</var> + <var>b</var>`)} adalah ....`,
+            options: [
+              m(`9`),
+              m(`7`),
+              m(`8`),
+              m(`10`),
+              m(`6`)
+            ],
+            k: encodeKey(0),
+            formula: m(`${lim('&infin;')} &nbsp;(${sqrt('<var>px</var><sup>2</sup> + <var>qx</var> + <var>r</var>')} &minus; ${sqrt('<var>px</var><sup>2</sup> + <var>sx</var> + <var>t</var>')}) = ${f('<var>q</var> &minus; <var>s</var>', `2${sqrt('<var>p</var>')}`)}`),
+            steps: `Tulis ${m(`&minus;8<var>x</var> + <var>b</var> = &minus;(8<var>x</var> &minus; <var>b</var>)`)}. Hasil limitnya ${m(`${f('<var>a</var>', `2${sqrt('64')}`)} + <var>b</var> = ${f('3', '2')} &rArr; <var>a</var> + 16<var>b</var> = 24`)}. Karena ${m(`<var>a</var>, <var>b</var>`)} bulat positif, satu-satunya solusi adalah ${m(`<var>b</var> = 1`)} dan ${m(`<var>a</var> = 8`)}, sehingga ${m(`<var>a</var> + <var>b</var> = 9`)}.`
+          }
+        ],
+
+        /* SOAL 30 */
+        [
+          {
+            topic: 'Titik Belok Fungsi Trigonometri (Soal 30)',
+            q: `Diketahui fungsi ${m(`<var>f</var>(<var>x</var>) = 5cos <var>x</var> + 5sin <var>x</var>`)} dengan ${m(`0 &lt; <var>x</var> &lt; 2&pi;`)}. Koordinat titik belok fungsi tersebut adalah ....`,
+            options: [
+              m(`(${f('3&pi;', '4')}, 0) dan (${f('7&pi;', '4')}, 0)`),
+              m(`(${f('3&pi;', '4')}, 0) dan (${f('5&pi;', '4')}, 0)`),
+              m(`(${f('5&pi;', '4')}, 0)`),
+              m(`(${f('7&pi;', '4')}, 0)`),
+              m(`(${f('3&pi;', '4')}, 0)`)
+            ],
+            k: encodeKey(0),
+            formula: m(`Syarat titik belok kurva: <var>f</var>''(<var>x</var>) = 0`),
+            steps: m(`<var>f</var>''(<var>x</var>) = &minus;5cos <var>x</var> &minus; 5sin <var>x</var> = 0 &rArr; tan <var>x</var> = &minus;1 &rArr; <var>x</var> = ${f('3&pi;', '4')} dan <var>x</var> = ${f('7&pi;', '4')}. Substitusi ke <var>f</var>(<var>x</var>) menghasilkan <var>y</var> = 0, sehingga titik beloknya (${f('3&pi;', '4')}, 0) dan (${f('7&pi;', '4')}, 0).`)
+          }
+        ],
+
+        /* SOAL 31 */
+        [
+          {
+            topic: 'Garis Singgung Sejajar Garis (Soal 31)',
+            q: `Diketahui kurva ${m(`<var>f</var>(<var>x</var>) = <var>x</var><sup>2</sup> &minus; 3<var>x</var> &minus; 2`)}. Persamaan garis singgung kurva tersebut yang sejajar dengan garis ${m(`<var>y</var> = 5<var>x</var> &minus; 1`)} adalah ....`,
+            options: [
+              m(`<var>y</var> = 5<var>x</var> &minus; 18`),
+              m(`<var>y</var> = ${f('1', '5')}<var>x</var> + 3`),
+              m(`<var>y</var> = 5<var>x</var> + 12`),
+              m(`<var>y</var> = ${f('1', '5')}<var>x</var> &minus; 16`),
+              m(`<var>y</var> = 5<var>x</var> &minus; 6`)
+            ],
+            k: encodeKey(0),
+            formula: m(`Sejajar &rArr; <var>m</var> = <var>f</var>'(<var>x</var><sub>1</sub>) = 5`),
+            steps: `Dari ${m(`<var>f</var>'(<var>x</var>) = 2<var>x</var> &minus; 3 = 5 &rArr; <var>x</var> = 4`)} dan ${m(`<var>y</var> = f(4) = 2`)}. Persamaan garis singgung: ${m(`<var>y</var> &minus; 2 = 5(<var>x</var> &minus; 4) &rArr; <var>y</var> = 5<var>x</var> &minus; 18`)}.`
+          }
+        ],
+
+        /* SOAL 32 */
+        [
+          {
+            topic: 'Garis Normal Kurva Trigonometri (Soal 32)',
+            q: `Kurva ${m(`<var>y</var> = tan<sup>2</sup><var>x</var> &minus; (1 + ${sqrt('3')})tan <var>x</var> + ${sqrt('3')}`)} dengan absis ${m(`<var>x</var> = ${f('&pi;', '3')}`)}. Persamaan garis normalnya adalah ....`,
+            options: [
+              m(`<var>y</var> = ${f('&minus;1', `(4${sqrt('3')} &minus; 4)`)}(<var>x</var> &minus; ${f('&pi;', '3')})`),
+              m(`<var>y</var> = (4${sqrt('3')} + 4)(<var>x</var> + ${f('&pi;', '3')})`),
+              m(`<var>y</var> = (4${sqrt('3')} &minus; 4)(<var>x</var> + ${f('&pi;', '3')})`),
+              m(`<var>y</var> = ${f('&minus;1', `(4${sqrt('3')} &minus; 4)`)}(<var>x</var> + ${f('&pi;', '3')})`),
+              m(`<var>y</var> = (4${sqrt('3')} &minus; 4)(<var>x</var> &minus; ${f('&pi;', '3')})`)
+            ],
+            k: encodeKey(0),
+            formula: m(`<var>m</var><sub>normal</sub> = &minus;${f('1', "<var>y</var>'(<var>x</var><sub>1</sub>)")}`),
+            steps: `Untuk ${m(`<var>x</var> = ${f('&pi;', '3')}`)}: ${m(`<var>y</var> = (${sqrt('3')})<sup>2</sup> &minus; (1 + ${sqrt('3')})${sqrt('3')} + ${sqrt('3')} = 0`)} (titik ${m(`(${f('&pi;', '3')}, 0)`)}). Turunan ${m(`<var>y</var>'(${f('&pi;', '3')}) = 2(${sqrt('3')})(4) &minus; (1 + ${sqrt('3')})(4) = 4${sqrt('3')} &minus; 4`)}, sehingga ${m(`<var>m</var><sub>n</sub> = ${f('&minus;1', `4${sqrt('3')} &minus; 4`)}`)}. Persamaan garis normal: ${m(`<var>y</var> = ${f('&minus;1', `(4${sqrt('3')} &minus; 4)`)}(<var>x</var> &minus; ${f('&pi;', '3')})`)}.`
+          }
+        ],
+
+        /* SOAL 33 */
+        [
+          {
+            topic: 'Interval Fungsi Naik Aljabar (Soal 33)',
+            q: `Fungsi ${m(`<var>f</var>(<var>x</var>) = <var>x</var><sup>3</sup> &minus; 9<var>x</var><sup>2</sup> + 24<var>x</var> &minus; 12`)} <strong>naik</strong> dalam interval ....`,
+            options: [
+              m(`<var>x</var> &lt; 2 atau <var>x</var> &gt; 4`),
+              m(`&minus;2 &lt; <var>x</var> &lt; 4`),
+              m(`2 &lt; <var>x</var> &lt; 4`),
+              m(`&minus;4 &lt; <var>x</var> &lt; 2`),
+              m(`<var>x</var> &lt; &minus;2 atau <var>x</var> &gt; 4`)
+            ],
+            k: encodeKey(0),
+            formula: m(`Syarat fungsi naik: <var>f</var>'(<var>x</var>) &gt; 0`),
+            steps: m(`<var>f</var>'(<var>x</var>) = 3<var>x</var><sup>2</sup> &minus; 18<var>x</var> + 24 &gt; 0 &rArr; (<var>x</var> &minus; 2)(<var>x</var> &minus; 4) &gt; 0 &rArr; <var>x</var> &lt; 2 atau <var>x</var> &gt; 4.`)
+          }
+        ],
+
+        /* SOAL 34 */
+        [
+          {
+            topic: 'Interval Fungsi Naik Trigonometri (Soal 34)',
+            q: `Fungsi ${m(`<var>f</var>(<var>x</var>) = cos(<var>x</var> + ${f('&pi;', '2')})`)} dengan ${m(`0 &lt; <var>x</var> &lt; 2&pi;`)} akan <strong>naik</strong> pada interval ....`,
+            options: [
+              m(`${f('&pi;', '2')} &lt; <var>x</var> &lt; ${f('3&pi;', '2')}`),
+              m(`0 &lt; <var>x</var> &lt; ${f('&pi;', '2')}`),
+              m(`0 &lt; <var>x</var> &lt; ${f('&pi;', '2')} atau ${f('5&pi;', '2')} &lt; <var>x</var> &lt; 2&pi;`),
+              m(`${f('3&pi;', '2')} &lt; <var>x</var> &lt; 2&pi;`),
+              m(`0 &lt; <var>x</var> &lt; &pi; atau ${f('3&pi;', '2')} &lt; <var>x</var> &lt; 2&pi;`)
+            ],
+            k: encodeKey(0),
+            formula: m(`Syarat fungsi naik: <var>f</var>'(<var>x</var>) &gt; 0`),
+            steps: m(`<var>f</var>'(<var>x</var>) = &minus;sin(<var>x</var> + ${f('&pi;', '2')}) = &minus;cos <var>x</var> &gt; 0 &rArr; cos <var>x</var> &lt; 0. Pada 0 &lt; <var>x</var> &lt; 2&pi;, cos <var>x</var> bernilai negatif di kuadran II dan III, yaitu ${f('&pi;', '2')} &lt; <var>x</var> &lt; ${f('3&pi;', '2')}.`)
+          }
+        ],
+
+        /* SOAL 35 */
+        [
+          {
+            topic: 'Limit Tak Hingga Trigonometri (Soal 35)',
+            q: `Nilai dari ${m(`${lim('&infin;')} ${f(`2<var>x</var><sup>2</sup>tan(${f('1', '<var>x</var>')}) &minus; <var>x</var>sin(${f('1', '<var>x</var>')}) + ${f('1', '<var>x</var>')}`, `<var>x</var>cos(${f('2', '<var>x</var>')})`)}`)} = ....`,
+            options: [
+              m(`2`),
+              m(`1`),
+              m(`3`),
+              m(f('1', '2')),
+              m(f('3', '2'))
+            ],
+            k: encodeKey(0),
+            formula: m(`Misal <var>y</var> = ${f('1', '<var>x</var>')} &rarr; 0 &nbsp;|&nbsp; ${limVar('y', '0')} ${f('tan <var>y</var>', '<var>y</var>')} = 1`),
+            steps: `Dengan substitusi ${m(`<var>y</var> = ${f('1', '<var>x</var>')} &rarr; 0`)}: ${m(`${limVar('y', '0')} ${f(`2(${f('tan <var>y</var>', '<var>y</var>')}) &minus; sin <var>y</var> + <var>y</var><sup>2</sup>`, 'cos(2<var>y</var>)')} = ${f('2(1) &minus; 0 + 0', '1')} = 2`)}.`
+          }
+        ],
+
+        /* SOAL 36 */
+        [
+          {
+            topic: 'Limit Aljabar Akar Sekawan (Soal 36)',
+            q: `Hasil dari ${m(`${lim('3')} ${f('<var>x</var><sup>2</sup> &minus; 7<var>x</var> + 12', `${sqrt('2<var>x</var> + 2')} &minus; ${sqrt('3<var>x</var> &minus; 1')}`)}`)} adalah ....`,
+            options: [
+              m(`4${sqrt('2')}`),
+              m(sqrt('2')),
+              m(`2${sqrt('2')}`),
+              m(`3${sqrt('2')}`),
+              m(`5${sqrt('2')}`)
+            ],
+            k: encodeKey(0),
+            formula: m(`(${sqrt('<var>u</var>')} &minus; ${sqrt('<var>v</var>')})(${sqrt('<var>u</var>')} + ${sqrt('<var>v</var>')}) = <var>u</var> &minus; <var>v</var>`),
+            steps: `Kalikan akar sekawan penyebut: ${m(`${lim('3')} ${f(`(<var>x</var> &minus; 3)(<var>x</var> &minus; 4)(${sqrt('2<var>x</var> + 2')} + ${sqrt('3<var>x</var> &minus; 1')})`, '&minus;(<var>x</var> &minus; 3)')} = ${f(`(&minus;1)(2${sqrt('2')} + 2${sqrt('2')})`, '&minus;1')} = 4${sqrt('2')}`)}.`
+          }
+        ],
+
+        /* SOAL 37 */
+        [
+          {
+            topic: 'Kecekungan Kurva Trigonometri (Soal 37)',
+            q: `Diketahui fungsi ${m(`<var>f</var>(<var>x</var>) = sin <var>x</var> &minus; cos <var>x</var>`)} dengan ${m(`0 &le; <var>x</var> &le; 2&pi;`)}. Interval di mana kurva <strong>cekung atas</strong> adalah ....`,
+            options: [
+              m(`0 &le; <var>x</var> &lt; ${f('&pi;', '4')} atau ${f('5&pi;', '4')} &lt; <var>x</var> &le; 2&pi;`),
+              m(`0 &lt; <var>x</var> &lt; ${f('&pi;', '4')}`),
+              m(`${f('5&pi;', '4')} &lt; <var>x</var> &lt; 2&pi;`),
+              m(`0 &lt; <var>x</var> &lt; ${f('&pi;', '4')} atau ${f('3&pi;', '2')} &lt; <var>x</var> &lt; 2&pi;`),
+              m(`${f('5&pi;', '4')} &lt; <var>x</var> &lt; 2`)
+            ],
+            k: encodeKey(0),
+            formula: m(`Syarat kurva cekung atas: <var>f</var>''(<var>x</var>) &gt; 0`),
+            steps: m(`<var>f</var>''(<var>x</var>) = &minus;sin <var>x</var> + cos <var>x</var> &gt; 0 &rArr; cos <var>x</var> &gt; sin <var>x</var>, yang dipenuhi pada interval 0 &le; <var>x</var> &lt; ${f('&pi;', '4')} atau ${f('5&pi;', '4')} &lt; <var>x</var> &le; 2&pi;.`)
+          }
+        ],
+
+        /* SOAL 38 */
+        [
+          {
+            topic: 'Unsur-Unsur Parabola (Soal 38)',
+            q: `Diketahui parabola dengan persamaan ${m(`<var>x</var><sup>2</sup> + 6<var>x</var> + 12<var>y</var> &minus; 15 = 0`)} berpuncak di ${m(`<var>P</var>(<var>a</var>, <var>b</var>)`)} serta memiliki titik fokus ${m(`<var>F</var>`)}. Berikan nilai Benar (B) atau Salah (S) secara berurutan untuk setiap pernyataan berikut:<div class="bs-table-wrap"><table class="bs-table"><thead><tr><th>No.</th><th>Pernyataan</th></tr></thead><tbody><tr><td>1</td><td>Persamaan garis direktriksnya adalah ${m(`<var>y</var> &minus; 5 = 0`)}.</td></tr><tr><td>2</td><td>Panjang latus rectum ${m(`<var>LR</var> = 12`)} dan sumbu simetri ${m(`<var>x</var> + 3 = 0`)}.</td></tr><tr><td>3</td><td>Titik ${m(`<var>F</var>(&minus;3, &minus;1)`)} dan titik ${m(`<var>P</var>(&minus;3, 2)`)}.</td></tr></tbody></table></div>Susunan yang benar adalah ....`,
+            options: [
+              `BBB`,
+              `SSS`,
+              `BBS`,
+              `BSB`,
+              `SBB`
+            ],
+            k: encodeKey(0),
+            formula: m(`(<var>x</var> &minus; <var>a</var>)<sup>2</sup> = 4<var>p</var>(<var>y</var> &minus; <var>b</var>) &nbsp;|&nbsp; Fokus (<var>a</var>, <var>b</var> + <var>p</var>) &nbsp;|&nbsp; Direktris <var>y</var> = <var>b</var> &minus; <var>p</var>`),
+            steps: `Ubah ke bentuk baku: ${m(`(<var>x</var> + 3)<sup>2</sup> = &minus;12(<var>y</var> &minus; 2)`)}, sehingga puncak ${m(`<var>P</var>(&minus;3, 2)`)} dan ${m(`4<var>p</var> = &minus;12 &rArr; <var>p</var> = &minus;3`)}.<br/><strong>1 (Benar):</strong> Direktris ${m(`<var>y</var> = 2 &minus; (&minus;3) = 5 &rArr; <var>y</var> &minus; 5 = 0`)}.<br/><strong>2 (Benar):</strong> ${m(`<var>LR</var> = |&minus;12| = 12`)} dan sumbu simetri ${m(`<var>x</var> = &minus;3 &rArr; <var>x</var> + 3 = 0`)}.<br/><strong>3 (Benar):</strong> Fokus ${m(`<var>F</var>(&minus;3, 2 &minus; 3) = (&minus;3, &minus;1)`)} dan puncak ${m(`<var>P</var>(&minus;3, 2)`)}.`
+          }
+        ],
+
+        /* SOAL 39 */
+        [
+          {
+            topic: 'Turunan Fungsi Aljabar (Soal 39)',
+            q: `Jika ${m(`<var>f</var>(<var>x</var>) = (3<var>x</var> &minus; 4)<sup>3</sup>(6<var>x</var> &minus; 8)`)}, maka ${m(`<var>f</var>'(<var>x</var>)`)} adalah ....`,
+            options: [
+              m(`24(3<var>x</var> &minus; 4)<sup>3</sup>`),
+              m(`8(3<var>x</var> &minus; 4)<sup>3</sup>`),
+              m(`24(3<var>x</var> &minus; 4)<sup>2</sup>`),
+              m(`8(3<var>x</var> &minus; 4)<sup>2</sup>`),
+              m(`8(3<var>x</var> &minus; 4)<sup>5</sup>`)
+            ],
+            k: encodeKey(0),
+            formula: m(`(6<var>x</var> &minus; 8) = 2(3<var>x</var> &minus; 4) &nbsp;|&nbsp; [<var>a</var><var>u</var><sup><var>n</var></sup>]' = <var>a</var> &middot; <var>n</var> &middot; <var>u</var><sup><var>n</var>&minus;1</sup> &middot; <var>u</var>'`),
+            steps: `Sederhanakan dulu: ${m(`<var>f</var>(<var>x</var>) = (3<var>x</var> &minus; 4)<sup>3</sup> &middot; 2(3<var>x</var> &minus; 4) = 2(3<var>x</var> &minus; 4)<sup>4</sup>`)}. Turunannya: ${m(`<var>f</var>'(<var>x</var>) = 2 &middot; 4(3<var>x</var> &minus; 4)<sup>3</sup> &middot; 3 = 24(3<var>x</var> &minus; 4)<sup>3</sup>`)}.`
+          }
+        ],
+
+        /* SOAL 40 */
+        [
+          {
+            topic: 'Limit Tak Hingga Trigonometri (Soal 40)',
+            q: `Hasil dari ${m(`${lim('&infin;')} ${f(`sin(${f('3', '<var>x</var>')})`, `(1 &minus; cos(${f('2', '<var>x</var>')}))<var>x</var><sup>2</sup> sin(${f('1', '<var>x</var>')})`)}`)} adalah ...`,
+            options: [
+              m(f('3', '2')),
+              m(`1`),
+              m(`2`),
+              m(`3`),
+              m(f('1', '2'))
+            ],
+            k: encodeKey(0),
+            formula: m(`Misal <var>y</var> = ${f('1', '<var>x</var>')} &rarr; 0 &nbsp;|&nbsp; 1 &minus; cos 2<var>y</var> = 2sin<sup>2</sup><var>y</var>`),
+            steps: `Misalkan ${m(`<var>y</var> = ${f('1', '<var>x</var>')}`)} (${m(`<var>y</var> &rarr; 0`)}): ${m(`${limVar('y', '0')} ${f('<var>y</var><sup>2</sup> sin(3<var>y</var>)', '2sin<sup>2</sup>(<var>y</var>) sin(<var>y</var>)')} = ${f('3', '2 &middot; 1<sup>2</sup> &middot; 1')} = ${f('3', '2')}`)}.`
+          }
+        ]
+      ];
+
+      // Fisher-Yates Shuffle dasar
+      function shuffleArray(list) {
+        const arr = list.slice();
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = temp;
+        }
+        return arr;
+      }
+
+      // Acak urutan soal serta susunan pilihan jawaban PG (A-E) pada setiap soal
+      function prepareQuizData(groups) {
+        const shuffledGroups = shuffleArray(groups);
+        const flattenedQuestions = [];
+
+        shuffledGroups.forEach(function (group) {
+          group.forEach(function (item) {
+            flattenedQuestions.push(item);
+          });
+        });
+
+        return flattenedQuestions.map(function (item) {
+          const origCorrectIdx = decodeKey(item.k);
+          const pairedOptions = item.options.map(function (optText, idx) {
+            return {
+              text: optText,
+              isCorrect: idx === origCorrectIdx
+            };
+          });
+          const shuffledOptions = shuffleArray(pairedOptions);
+          const newCorrectIdx = shuffledOptions.findIndex(function (opt) {
+            return opt.isCorrect;
+          });
+
+          return {
+            img: item.img || "",
+            topic: item.topic,
+            q: item.q,
+            options: shuffledOptions.map(function (opt) { return opt.text; }),
+            k: encodeKey(newCorrectIdx),
+            formula: item.formula,
+            steps: item.steps
+          };
+        });
+      }
+
+      let questions = prepareQuizData(questionGroups);
+      const letters = ["A", "B", "C", "D", "E"];
+      let currentIndex = 0;
+      let userAnswers = new Array(questions.length).fill(null);
+      let revealedQuestions = new Array(questions.length).fill(false);
+      let isSubmitted = false;
+      let studyMode = false;
+
+      const elWelcomePopup = document.getElementById("welcomePopup");
+      const elBtnClosePopup = document.getElementById("btnClosePopup");
+      const elBtnStartQuiz = document.getElementById("btnStartQuiz");
+      const elBtnOpenDonate = document.getElementById("btnOpenDonate");
+
+      const elResultScreen = document.getElementById("resultScreen");
+      const elQuizMainGrid = document.getElementById("quizMainGrid");
+      const elMobileToolbar = document.getElementById("mobileToolbar");
+
+      const elQuestionBadge = document.getElementById("questionBadge");
+      const elQuestionTopic = document.getElementById("questionTopic");
+      const elQuestionImageBox = document.getElementById("questionImageBox");
+      const elQuestionImage = document.getElementById("questionImage");
+      const elImgMissingHint = document.getElementById("imgMissingHint");
+      const elImgMissingFilename = document.getElementById("imgMissingFilename");
+      const elQuestionText = document.getElementById("questionText");
+      const elOptionsList = document.getElementById("optionsList");
+      const elFinishPrompt = document.getElementById("finishPrompt");
+      const elFinishPromptText = document.getElementById("finishPromptText");
+      const elBtnPromptSeeScore = document.getElementById("btnPromptSeeScore");
+
+      const elExplanationBox = document.getElementById("explanationBox");
+      const elFormulaText = document.getElementById("formulaText");
+      const elExplanationSteps = document.getElementById("explanationSteps");
+      const elNavGrid = document.getElementById("navGrid");
+
+      const elProgressFill = document.getElementById("progressFill");
+      const elAnsweredLabel = document.getElementById("answeredLabel");
+      const elPercentLabel = document.getElementById("percentLabel");
+      const elMobileProgressFill = document.getElementById("mobileProgressFill");
+      const elMobileAnsweredLabel = document.getElementById("mobileAnsweredLabel");
+      const elMobilePercentLabel = document.getElementById("mobilePercentLabel");
+
+      const elBtnPrev = document.getElementById("btnPrev");
+      const elBtnNext = document.getElementById("btnNext");
+      const elBtnNextLabel = document.getElementById("btnNextLabel");
+      const elBtnCheckSingle = document.getElementById("btnCheckSingle");
+      const elBtnToggleStudy = document.getElementById("btnToggleStudy");
+      const elStudyBtnLabel = document.getElementById("studyBtnLabel");
+      const elBtnHeaderGrade = document.getElementById("btnHeaderGrade");
+      const elHeaderGradeLabel = document.getElementById("headerGradeLabel");
+
+      const elSidebarDrawer = document.getElementById("sidebarDrawer");
+      const elBtnOpenNavDrawer = document.getElementById("btnOpenNavDrawer");
+      const elBtnCloseNavDrawer = document.getElementById("btnCloseNavDrawer");
+      const elBtnDrawerSeeScore = document.getElementById("btnDrawerSeeScore");
+      const elBtnDrawerReset = document.getElementById("btnDrawerReset");
+      const elBtnReviewAnswers = document.getElementById("btnReviewAnswers");
+      const elBtnResetFromResult = document.getElementById("btnResetFromResult");
+
+      function openWelcomePopup() {
+        elWelcomePopup.classList.add("open");
+      }
+
+      function closeWelcomePopup() {
+        elWelcomePopup.classList.remove("open");
+      }
+
+      elBtnClosePopup.addEventListener("click", closeWelcomePopup);
+      elBtnStartQuiz.addEventListener("click", closeWelcomePopup);
+      elBtnOpenDonate.addEventListener("click", openWelcomePopup);
+      elWelcomePopup.addEventListener("click", function (e) {
+        if (e.target === elWelcomePopup) closeWelcomePopup();
+      });
+
+      elBtnOpenNavDrawer.addEventListener("click", function () {
+        elSidebarDrawer.classList.add("mobile-open");
+      });
+
+      elBtnCloseNavDrawer.addEventListener("click", function () {
+        elSidebarDrawer.classList.remove("mobile-open");
+      });
+
+      elSidebarDrawer.addEventListener("click", function (e) {
+        if (e.target === elSidebarDrawer) {
+          elSidebarDrawer.classList.remove("mobile-open");
+        }
+      });
+
+      function getCheckSvg() {
+        return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+      }
+
+      function getCrossSvg() {
+        return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+      }
+
+      function showResultScreen() {
+        isSubmitted = true;
+        elSidebarDrawer.classList.remove("mobile-open");
+
+        let correct = 0;
+        let wrong = 0;
+        let empty = 0;
+
+        userAnswers.forEach(function (ans, idx) {
+          const correctIdx = decodeKey(questions[idx].k);
+          if (ans === null) {
+            empty++;
+          } else if (ans === correctIdx) {
+            correct++;
+          } else {
+            wrong++;
+          }
+        });
+
+        const score = Math.round((correct / questions.length) * 100);
+        document.getElementById("scoreValue").textContent = score;
+        document.getElementById("correctCount").textContent = `${correct} Benar`;
+        document.getElementById("wrongCount").textContent = `${wrong} Salah`;
+        document.getElementById("emptyCount").textContent = `${empty} Kosong`;
+
+        let predicate = "Perlu Latihan Lagi";
+        if (score >= 90) predicate = "Sangat Memuaskan";
+        else if (score >= 75) predicate = "Tuntas & Baik";
+        else if (score >= 60) predicate = "Cukup Baik";
+        document.getElementById("gradePredicate").textContent = predicate;
+
+        elQuizMainGrid.style.display = "none";
+        elMobileToolbar.style.display = "none";
+        elResultScreen.classList.add("visible");
+        elHeaderGradeLabel.textContent = "Lihat Nilai";
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function returnToQuizReview(targetIndex) {
+        elResultScreen.classList.remove("visible");
+        elQuizMainGrid.style.display = "";
+        elMobileToolbar.style.display = "";
+        currentIndex = typeof targetIndex === "number" ? targetIndex : 0;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function resetAll() {
+        questions = prepareQuizData(questionGroups);
+        currentIndex = 0;
+        userAnswers = new Array(questions.length).fill(null);
+        revealedQuestions = new Array(questions.length).fill(false);
+        isSubmitted = false;
+        studyMode = false;
+        elBtnToggleStudy.classList.remove("active");
+        elStudyBtnLabel.textContent = "Pembahasan";
+        elSidebarDrawer.classList.remove("mobile-open");
+
+        elResultScreen.classList.remove("visible");
+        elQuizMainGrid.style.display = "";
+        elMobileToolbar.style.display = "";
+
+        updateProgress();
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderNavGrid() {
+        elNavGrid.innerHTML = "";
+        questions.forEach(function (_, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "nav-num";
+          btn.textContent = idx + 1;
+          if (idx === currentIndex) btn.classList.add("current");
+
+          if (isSubmitted) {
+            const correctIdx = decodeKey(questions[idx].k);
+            if (userAnswers[idx] === correctIdx) {
+              btn.classList.add("graded-correct");
+            } else if (userAnswers[idx] !== null) {
+              btn.classList.add("graded-wrong");
+            }
+          } else if (userAnswers[idx] !== null) {
+            btn.classList.add("answered");
+          }
+
+          btn.addEventListener("click", function () {
+            currentIndex = idx;
+            elSidebarDrawer.classList.remove("mobile-open");
+            renderQuestion();
+          });
+          elNavGrid.appendChild(btn);
+        });
+      }
+
+      function updateProgress() {
+        const answeredCount = userAnswers.filter(function (a) { return a !== null; }).length;
+        const pct = Math.round((answeredCount / questions.length) * 100);
+
+        elProgressFill.style.width = `${pct}%`;
+        elAnsweredLabel.textContent = `${answeredCount} / ${questions.length} Terjawab`;
+        elPercentLabel.textContent = `${pct}%`;
+
+        elMobileProgressFill.style.width = `${pct}%`;
+        elMobileAnsweredLabel.textContent = `${answeredCount}/${questions.length} Terjawab`;
+        elMobilePercentLabel.textContent = `${pct}%`;
+      }
+
+      function renderQuestion() {
+        const item = questions[currentIndex];
+        const correctIdx = decodeKey(item.k);
+        const selected = userAnswers[currentIndex];
+        const showKey = isSubmitted || studyMode || revealedQuestions[currentIndex];
+        const answeredCount = userAnswers.filter(function (a) { return a !== null; }).length;
+        const allAnswered = answeredCount === questions.length;
+        const isLastQuestion = currentIndex === questions.length - 1;
+
+        elQuestionBadge.textContent = `Soal ${currentIndex + 1} dari ${questions.length}`;
+        elQuestionTopic.textContent = item.topic;
+
+        if (item.img) {
+          elQuestionImageBox.classList.add("visible");
+          elQuestionImage.style.display = "block";
+          elImgMissingHint.style.display = "none";
+          elImgMissingFilename.innerHTML = `Letakkan file <strong>${item.img}</strong> di folder yang sama`;
+          elQuestionImage.src = item.img;
+        } else {
+          elQuestionImageBox.classList.remove("visible");
+          elQuestionImage.removeAttribute("src");
+        }
+
+        elQuestionText.innerHTML = item.q;
+
+        elOptionsList.innerHTML = "";
+        item.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-item";
+
+          let statusIcon = "";
+
+          if (showKey) {
+            btn.classList.add("locked");
+            if (optIdx === correctIdx) {
+              btn.classList.add("correct");
+              statusIcon = getCheckSvg();
+            } else if (selected === optIdx && selected !== correctIdx) {
+              btn.classList.add("wrong");
+              statusIcon = getCrossSvg();
+            }
+          } else if (selected === optIdx) {
+            btn.classList.add("selected");
+          }
+
+          btn.innerHTML = `
+            <span class="option-letter">${letters[optIdx]}</span>
+            <span class="option-label">${optText}</span>
+            <span class="option-status-icon">${statusIcon}</span>
+          `;
+
+          btn.addEventListener("click", function () {
+            if (isSubmitted) return;
+            userAnswers[currentIndex] = optIdx;
+            updateProgress();
+            renderQuestion();
+          });
+
+          elOptionsList.appendChild(btn);
+        });
+
+        if (!isSubmitted && (allAnswered || (isLastQuestion && selected !== null))) {
+          elFinishPromptText.textContent = allAnswered
+            ? `Seluruh ${questions.length} soal telah terjawab. Lanjut untuk melihat nilai akhir?`
+            : `Kamu sudah di soal terakhir (${answeredCount}/${questions.length} terjawab).`;
+          elFinishPrompt.classList.add("visible");
+        } else {
+          elFinishPrompt.classList.remove("visible");
+        }
+
+        if (showKey) {
+          elFormulaText.innerHTML = `Rumus &amp; Konsep: ${item.formula}`;
+          elExplanationSteps.innerHTML = `<strong>Kunci (${letters[correctIdx]}):</strong> ${item.steps}`;
+          elExplanationBox.classList.add("visible");
+        } else {
+          elExplanationBox.classList.remove("visible");
+        }
+
+        elBtnPrev.disabled = currentIndex === 0;
+
+        if (isLastQuestion) {
+          elBtnNext.disabled = false;
+          elBtnNext.classList.add("success");
+          elBtnNextLabel.textContent = "Lihat Nilai";
+        } else {
+          elBtnNext.disabled = false;
+          elBtnNext.classList.remove("success");
+          elBtnNextLabel.textContent = "Selanjutnya";
+        }
+
+        renderNavGrid();
+      }
+
+      elBtnPrev.addEventListener("click", function () {
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderQuestion();
+        }
+      });
+
+      elBtnNext.addEventListener("click", function () {
+        if (currentIndex < questions.length - 1) {
+          currentIndex++;
+          renderQuestion();
+        } else {
+          showResultScreen();
+        }
+      });
+
+      elBtnCheckSingle.addEventListener("click", function () {
+        revealedQuestions[currentIndex] = !revealedQuestions[currentIndex];
+        renderQuestion();
+      });
+
+      elBtnToggleStudy.addEventListener("click", function () {
+        studyMode = !studyMode;
+        elBtnToggleStudy.classList.toggle("active", studyMode);
+        elStudyBtnLabel.textContent = studyMode ? "Pembahasan Aktif" : "Pembahasan";
+        if (elResultScreen.classList.contains("visible")) {
+          returnToQuizReview(currentIndex);
+        } else {
+          renderQuestion();
+        }
+      });
+
+      elBtnHeaderGrade.addEventListener("click", showResultScreen);
+      elBtnPromptSeeScore.addEventListener("click", showResultScreen);
+      elBtnDrawerSeeScore.addEventListener("click", showResultScreen);
+
+      elBtnReviewAnswers.addEventListener("click", function () { returnToQuizReview(0); });
+      elBtnResetFromResult.addEventListener("click", resetAll);
+      elBtnDrawerReset.addEventListener("click", resetAll);
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          if (elWelcomePopup.classList.contains("open")) {
+            closeWelcomePopup();
+            return;
+          }
+          if (elSidebarDrawer.classList.contains("mobile-open")) {
+            elSidebarDrawer.classList.remove("mobile-open");
+            return;
+          }
+        }
+        if (
+          elWelcomePopup.classList.contains("open") ||
+          elResultScreen.classList.contains("visible")
+        ) return;
+
+        if (e.key === "ArrowRight") {
+          if (currentIndex < questions.length - 1) {
+            currentIndex++;
+            renderQuestion();
+          } else {
+            showResultScreen();
+          }
+        } else if (e.key === "ArrowLeft" && currentIndex > 0) {
+          currentIndex--;
+          renderQuestion();
+        } else if (!isSubmitted && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          const keyUpper = e.key.toUpperCase();
+          const optIdx = letters.indexOf(keyUpper);
+          if (optIdx !== -1) {
+            userAnswers[currentIndex] = optIdx;
+            updateProgress();
+            renderQuestion();
+          }
+        }
+      });
+
+      window.addEventListener("DOMContentLoaded", function () {
+        openWelcomePopup();
+      });
+
+      updateProgress();
+      renderQuestion();
+    })();
+  </script>
+</body>
+</html>
